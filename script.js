@@ -178,13 +178,27 @@ function renderNews(newsArray) {
 }
 
 // ========== RENDER LINKS ==========
+const ESCAPE_ROOMS_LINK = {
+    name: 'غرف الهروب',
+    url: 'escape-rooms/index.html',
+    icon: 'fa-door-open'
+};
+
 function renderLinks(linksArray) {
     const grid = document.getElementById('links-grid');
     grid.innerHTML = '';
 
-    linksArray.forEach(link => {
+    const list = Array.isArray(linksArray) ? [...linksArray] : [];
+    const hasEscapeRooms = list.some(
+        link => (link.url && link.url.includes('escape-rooms')) || link.name === ESCAPE_ROOMS_LINK.name
+    );
+    if (!hasEscapeRooms) {
+        list.unshift(ESCAPE_ROOMS_LINK);
+    }
+
+    list.forEach(link => {
         const card = `
-            <a href="${link.url}" target="_blank" class="link-card">
+            <a href="${link.url}" target="_blank" rel="noopener" class="link-card">
                 <div class="link-icon">
                     <i class="fas ${link.icon}"></i>
                 </div>

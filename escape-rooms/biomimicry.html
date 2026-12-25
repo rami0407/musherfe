@@ -1,0 +1,990 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>مختبر الطبيعة الذكي — المحاكاة الحيوية | מעבדת הטבע החכמה — ביומימיקרי</title>
+  <meta name="description" content="غرفة هروب رقمية ثنائية اللغة (عربي / עברית) في مجال المحاكاة الحيوية (ביומימיקרי) وفق نهج STEM لمدرسة مشيرفة الابتدائية." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&family=Heebo:wght@400;600;700;800;900&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="escape-theme.css" />
+  <style>html[lang="he"] body { font-family: 'Heebo', 'Cairo', system-ui, sans-serif; }</style>
+</head>
+<body>
+
+  <header class="er-header no-print">
+    <div class="er-header-inner">
+      <div class="er-brand">
+        <div class="er-logo" aria-hidden="true">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10Z"/>
+            <path d="M2 21c0-3 1.85-5.36 5.08-6C9.5 14.52 12 13 13 12"/>
+          </svg>
+        </div>
+        <div>
+          <h1 data-i18n="headerTitle"></h1>
+          <p data-i18n="headerSub"></p>
+        </div>
+      </div>
+
+      <div class="er-hud">
+        <div id="hudTimer" class="er-chip font-mono hidden">⏱ <span id="timerDisplay">00:00</span></div>
+        <div id="hudProgress" class="er-chip hidden">🔑 <span id="locksCount">0 / 5</span></div>
+        <div class="lang-switch" role="group" aria-label="Language">
+          <button id="langBtnAr" type="button" onclick="setLang('ar')" class="lang-btn">العربية</button>
+          <button id="langBtnHe" type="button" onclick="setLang('he')" class="lang-btn">עברית</button>
+        </div>
+        <button id="soundToggle" type="button" class="er-btn-ghost"></button>
+        <a id="hubBackLink" href="index.html" data-i18n="backHub" class="er-btn-ghost"></a>
+      </div>
+    </div>
+
+    <div id="stepperBar" class="er-stepper hidden">
+      <div class="er-stepper-inner">
+        <button data-step="0" class="step-pill"></button>
+        <button data-step="1" class="step-pill"></button>
+        <button data-step="2" class="step-pill"></button>
+        <button data-step="3" class="step-pill"></button>
+        <button data-step="4" class="step-pill"></button>
+      </div>
+    </div>
+  </header>
+
+  <main class="er-main">
+
+    <!-- INTRO SCREEN -->
+    <section id="introScreen" class="er-card anim-pop">
+      <div class="er-grid-12">
+        <div class="col-7 stack-md">
+          <div><span data-i18n="introBadge" class="er-badge"></span></div>
+          <h2 data-i18n="introHeading" style="font-size: 1.7rem; font-weight: 900; line-height: 1.35;"></h2>
+          <p data-i18n-html="introDesc" class="text-sm text-muted"></p>
+          <div class="er-grid-4">
+            <div class="er-subcard">
+              <div data-i18n="stemS" style="font-weight: 800; color: var(--primary); font-size: 0.85rem;"></div>
+              <div data-i18n="stemSDesc" class="text-xs text-muted"></div>
+            </div>
+            <div class="er-subcard">
+              <div data-i18n="stemT" style="font-weight: 800; color: var(--primary); font-size: 0.85rem;"></div>
+              <div data-i18n="stemTDesc" class="text-xs text-muted"></div>
+            </div>
+            <div class="er-subcard">
+              <div data-i18n="stemE" style="font-weight: 800; color: var(--primary); font-size: 0.85rem;"></div>
+              <div data-i18n="stemEDesc" class="text-xs text-muted"></div>
+            </div>
+            <div class="er-subcard">
+              <div data-i18n="stemM" style="font-weight: 800; color: var(--primary); font-size: 0.85rem;"></div>
+              <div data-i18n="stemMDesc" class="text-xs text-muted"></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="col-5">
+          <div class="er-subcard" style="text-align: center;">
+            <svg viewBox="0 0 260 220" style="width: 100%; max-width: 260px; height: auto;" role="img" aria-label="BioLab Vault">
+              <rect x="25" y="20" width="210" height="180" rx="22" fill="var(--card)" stroke="var(--border)" stroke-width="3"/>
+              <circle cx="130" cy="105" r="56" fill="none" stroke="var(--primary)" stroke-width="5" stroke-dasharray="10 6"/>
+              <circle cx="130" cy="105" r="42" fill="var(--secondary)" stroke="var(--primary)" stroke-width="2.5"/>
+              <g class="anim-float">
+                <path d="M130 74 C150 80 156 104 142 124 C128 134 114 128 110 112 C106 94 116 78 130 74 Z" fill="var(--success)"/>
+                <path d="M130 78 L128 130 M129 98 L142 90 M129 110 L116 102" stroke="#ffffff" stroke-width="2.2" stroke-linecap="round"/>
+              </g>
+              <g transform="translate(55, 174)">
+                <rect x="0" y="0" width="24" height="16" rx="4" fill="var(--background)" stroke="var(--border)" stroke-width="1.5"/>
+                <rect x="31" y="0" width="24" height="16" rx="4" fill="var(--background)" stroke="var(--border)" stroke-width="1.5"/>
+                <rect x="62" y="0" width="24" height="16" rx="4" fill="var(--background)" stroke="var(--border)" stroke-width="1.5"/>
+                <rect x="93" y="0" width="24" height="16" rx="4" fill="var(--background)" stroke="var(--border)" stroke-width="1.5"/>
+                <rect x="124" y="0" width="24" height="16" rx="4" fill="var(--background)" stroke="var(--border)" stroke-width="1.5"/>
+                <text x="12" y="12" text-anchor="middle" fill="var(--muted-foreground)" font-size="12" font-weight="bold">?</text>
+                <text x="43" y="12" text-anchor="middle" fill="var(--muted-foreground)" font-size="12" font-weight="bold">?</text>
+                <text x="74" y="12" text-anchor="middle" fill="var(--muted-foreground)" font-size="12" font-weight="bold">?</text>
+                <text x="105" y="12" text-anchor="middle" fill="var(--muted-foreground)" font-size="12" font-weight="bold">?</text>
+                <text x="136" y="12" text-anchor="middle" fill="var(--muted-foreground)" font-size="12" font-weight="bold">?</text>
+              </g>
+            </svg>
+          </div>
+        </div>
+      </div>
+
+      <form id="startForm" class="er-grid-12 mt-4" style="padding-top: 20px; border-top: 1px solid var(--border); align-items: end;">
+        <div class="col-5">
+          <label for="playerName" data-i18n="labelName" class="er-label"></label>
+          <input id="playerName" type="text" required class="er-input" />
+        </div>
+        <div class="col-4">
+          <label for="playerGrade" data-i18n="labelGrade" class="er-label"></label>
+          <select id="playerGrade" class="er-select"></select>
+        </div>
+        <div class="col-3">
+          <button type="submit" data-i18n="startBtn" class="er-btn-primary" style="width: 100%;"></button>
+        </div>
+      </form>
+    </section>
+
+    <!-- GAMEPLAY SCREEN -->
+    <section id="gameScreen" class="hidden stack-md">
+      <div class="er-card code-strip">
+        <div style="font-weight: 800; font-size: 0.92rem;">
+          <span data-i18n="notebookTitle"></span>
+          <span id="playerBadge" class="text-xs text-muted" style="font-weight: 500;"></span>
+        </div>
+        <div class="code-slots">
+          <div id="codeSlot-0" class="code-slot">?</div>
+          <div id="codeSlot-1" class="code-slot">?</div>
+          <div id="codeSlot-2" class="code-slot">?</div>
+          <div id="codeSlot-3" class="code-slot">?</div>
+          <div id="codeSlot-4" class="code-slot">?</div>
+        </div>
+      </div>
+
+      <!-- STATION 1 -->
+      <article id="station-0" class="station-panel er-card stack-md anim-pop">
+        <div class="flex-between" style="border-bottom: 1px solid var(--border); padding-bottom: 14px;">
+          <div>
+            <div data-i18n="s1Tag" class="text-xs" style="color: var(--primary); font-weight: 800;"></div>
+            <h2 data-i18n="s1Title" style="font-size: 1.25rem; font-weight: 900; margin-top: 4px;"></h2>
+            <p data-i18n-html="s1Desc" class="text-sm text-muted mt-1"></p>
+          </div>
+          <button type="button" onclick="showHint(0)" data-i18n="hintBtn" class="er-btn-ghost"></button>
+        </div>
+        <div id="hint-0" class="er-hint hidden"></div>
+        <div class="er-grid-2">
+          <div class="stack-sm">
+            <h3 data-i18n="s1ColNature" class="text-xs text-muted" style="font-weight: 800;"></h3>
+            <div id="natureCards" class="stack-sm"></div>
+          </div>
+          <div class="stack-sm">
+            <h3 data-i18n="s1ColInv" class="text-xs text-muted" style="font-weight: 800;"></h3>
+            <div id="inventionCards" class="stack-sm"></div>
+          </div>
+        </div>
+        <div id="feedback-0" class="hidden"></div>
+      </article>
+
+      <!-- STATION 2 -->
+      <article id="station-1" class="station-panel er-card stack-md anim-pop hidden">
+        <div class="flex-between" style="border-bottom: 1px solid var(--border); padding-bottom: 14px;">
+          <div>
+            <div data-i18n="s2Tag" class="text-xs" style="color: var(--primary); font-weight: 800;"></div>
+            <h2 data-i18n="s2Title" style="font-size: 1.25rem; font-weight: 900; margin-top: 4px;"></h2>
+            <p data-i18n-html="s2Desc" class="text-sm text-muted mt-1"></p>
+          </div>
+          <button type="button" onclick="showHint(1)" data-i18n="hintBtn" class="er-btn-ghost"></button>
+        </div>
+        <div id="hint-1" class="er-hint hidden"></div>
+        <div class="er-subcard">
+          <svg viewBox="0 0 600 185" style="width: 100%; height: auto;" role="img" aria-label="Wind Tunnel">
+            <rect x="10" y="12" width="580" height="160" rx="14" fill="var(--card)" stroke="var(--border)" stroke-width="2"/>
+            <path d="M 30 58 Q 220 58 360 40 T 570 40" fill="none" stroke="var(--primary-light)" stroke-width="2.5" class="anim-flow"/>
+            <path d="M 30 96 Q 190 96 270 68 T 570 65" fill="none" stroke="var(--primary-light)" stroke-width="2" opacity="0.65" class="anim-flow"/>
+            <path d="M 30 132 Q 220 132 360 148 T 570 148" fill="none" stroke="var(--primary-light)" stroke-width="2.5" class="anim-flow"/>
+            <g id="shockWaves" opacity="0.9">
+              <circle cx="245" cy="95" r="24" fill="none" stroke="var(--error)" stroke-width="2.5" stroke-dasharray="5 4"/>
+              <circle cx="245" cy="95" r="40" fill="none" stroke="var(--error)" stroke-width="1.8" opacity="0.6" stroke-dasharray="5 5"/>
+            </g>
+            <rect x="275" y="62" width="295" height="66" rx="8" fill="var(--primary)"/>
+            <rect x="305" y="74" width="38" height="20" rx="4" fill="#ffffff" opacity="0.92"/>
+            <rect x="355" y="74" width="38" height="20" rx="4" fill="#ffffff" opacity="0.92"/>
+            <rect x="405" y="74" width="38" height="20" rx="4" fill="#ffffff" opacity="0.92"/>
+            <rect x="455" y="74" width="38" height="20" rx="4" fill="#ffffff" opacity="0.92"/>
+            <rect x="505" y="74" width="38" height="20" rx="4" fill="#ffffff" opacity="0.92"/>
+            <rect x="275" y="106" width="295" height="8" fill="var(--accent)"/>
+            <path id="trainNose" d="M 275 62 L 245 62 L 245 128 L 275 128 Z" fill="var(--primary)"/>
+            <line x1="25" y1="138" x2="575" y2="138" stroke="var(--muted-foreground)" stroke-width="3"/>
+            <text id="tunnelSvgStatus" x="300" y="34" text-anchor="middle" fill="var(--error)" font-size="13" font-weight="bold"></text>
+          </svg>
+        </div>
+
+        <div class="er-grid-12">
+          <div class="col-7 stack-md">
+            <div>
+              <span data-i18n="s2Step1" class="er-label"></span>
+              <div class="er-grid-3">
+                <button type="button" data-nose="flat" data-i18n="noseFlat" class="nose-btn er-option-btn" style="text-align: center;"></button>
+                <button type="button" data-nose="round" data-i18n="noseRound" class="nose-btn er-option-btn" style="text-align: center;"></button>
+                <button type="button" data-nose="kingfisher" data-i18n="noseKingfisher" class="nose-btn er-option-btn" style="text-align: center;"></button>
+              </div>
+            </div>
+            <div>
+              <div class="flex-between mb-2">
+                <label for="noseLength" data-i18n="s2Step2" class="er-label" style="margin: 0;"></label>
+                <span id="noseLengthVal" class="font-mono" style="font-weight: 800; color: var(--primary);"></span>
+              </div>
+              <input id="noseLength" type="range" min="3" max="18" value="5" style="width: 100%; accent-color: var(--primary); cursor: pointer;" />
+              <div class="flex-between text-xs text-muted mt-1">
+                <span data-i18n="lenShort"></span><span data-i18n="lenMed"></span><span data-i18n="lenLong"></span>
+              </div>
+            </div>
+          </div>
+
+          <div class="col-5 er-subcard stack-sm">
+            <div class="flex-between text-xs">
+              <span data-i18n="noiseLbl" class="text-muted"></span>
+              <span id="noiseReadout" class="font-mono" style="font-weight: 800; font-size: 0.95rem;"></span>
+            </div>
+            <div class="er-bar-track"><div id="noiseBar" class="er-bar-fill" style="width: 92%;"></div></div>
+            <div class="flex-between text-xs mt-1">
+              <span data-i18n="energyLbl" class="text-muted"></span>
+              <span id="energyReadout" class="font-mono" style="font-weight: 800; font-size: 0.95rem;"></span>
+            </div>
+            <div class="er-bar-track"><div id="energyBar" class="er-bar-fill" style="width: 4%; background: var(--success);"></div></div>
+            <button id="testTrainBtn" type="button" data-i18n="testTrainBtn" class="er-btn-primary mt-2" style="width: 100%;"></button>
+          </div>
+        </div>
+        <div id="feedback-1" class="hidden"></div>
+      </article>
+
+      <!-- STATION 3 -->
+      <article id="station-2" class="station-panel er-card stack-md anim-pop hidden">
+        <div class="flex-between" style="border-bottom: 1px solid var(--border); padding-bottom: 14px;">
+          <div>
+            <div data-i18n="s3Tag" class="text-xs" style="color: var(--primary); font-weight: 800;"></div>
+            <h2 data-i18n="s3Title" style="font-size: 1.25rem; font-weight: 900; margin-top: 4px;"></h2>
+            <p data-i18n="s3Desc" class="text-sm text-muted mt-1"></p>
+          </div>
+          <button type="button" onclick="showHint(2)" data-i18n="hintBtn" class="er-btn-ghost"></button>
+        </div>
+        <div id="hint-2" class="er-hint hidden"></div>
+        <div class="er-grid-3">
+          <button type="button" data-shape="circle" class="shape-card er-option-btn stack-sm">
+            <svg viewBox="0 0 120 70" style="width: 100%; height: 64px;">
+              <circle cx="35" cy="35" r="22" fill="none" stroke="var(--warning)" stroke-width="2.5"/>
+              <circle cx="80" cy="35" r="22" fill="none" stroke="var(--warning)" stroke-width="2.5"/>
+              <circle cx="57" cy="35" r="3" fill="var(--error)"/>
+            </svg>
+            <div data-i18n="shapeCircle"></div>
+            <div data-i18n-html="shapeCircleSub" class="text-xs text-muted" style="font-weight: 500;"></div>
+          </button>
+          <button type="button" data-shape="square" class="shape-card er-option-btn stack-sm">
+            <svg viewBox="0 0 120 70" style="width: 100%; height: 64px;">
+              <rect x="20" y="15" width="38" height="38" fill="none" stroke="var(--primary)" stroke-width="2.5"/>
+              <rect x="58" y="15" width="38" height="38" fill="none" stroke="var(--primary)" stroke-width="2.5"/>
+            </svg>
+            <div data-i18n="shapeSquare"></div>
+            <div data-i18n-html="shapeSquareSub" class="text-xs text-muted" style="font-weight: 500;"></div>
+          </button>
+          <button type="button" data-shape="hexagon" class="shape-card er-option-btn stack-sm">
+            <svg viewBox="0 0 120 70" style="width: 100%; height: 64px;">
+              <polygon points="38,12 56,22 56,44 38,54 20,44 20,22" fill="rgba(245,158,11,0.18)" stroke="var(--warning)" stroke-width="2.5"/>
+              <polygon points="74,12 92,22 92,44 74,54 56,44 56,22" fill="rgba(245,158,11,0.18)" stroke="var(--warning)" stroke-width="2.5"/>
+            </svg>
+            <div data-i18n="shapeHex"></div>
+            <div data-i18n-html="shapeHexSub" class="text-xs text-muted" style="font-weight: 500;"></div>
+          </button>
+        </div>
+
+        <div class="er-subcard er-grid-12">
+          <div class="col-5" style="text-align: center;">
+            <svg viewBox="0 0 220 175" style="width: 100%; max-width: 220px; height: auto;" role="img" aria-label="Honeycomb">
+              <polygon points="80,20 110,37 110,72 80,89 50,72 50,37" fill="rgba(245,158,11,0.22)" stroke="var(--primary)" stroke-width="3"/>
+              <polygon points="140,20 170,37 170,72 140,89 110,72 110,37" fill="rgba(245,158,11,0.22)" stroke="var(--primary)" stroke-width="3"/>
+              <polygon points="110,72 140,89 140,124 110,141 80,124 80,89" fill="rgba(245,158,11,0.22)" stroke="var(--primary)" stroke-width="3"/>
+              <line x1="110" y1="37" x2="110" y2="72" stroke="var(--success)" stroke-width="5" stroke-linecap="round"/>
+              <line x1="80" y1="89" x2="110" y2="72" stroke="var(--success)" stroke-width="5" stroke-linecap="round"/>
+              <line x1="110" y1="72" x2="140" y2="89" stroke="var(--success)" stroke-width="5" stroke-linecap="round"/>
+              <text x="80" y="60" text-anchor="middle" fill="var(--foreground)" font-size="13" font-weight="bold">1</text>
+              <text x="140" y="60" text-anchor="middle" fill="var(--foreground)" font-size="13" font-weight="bold">2</text>
+              <text x="110" y="112" text-anchor="middle" fill="var(--foreground)" font-size="13" font-weight="bold">3</text>
+              <text id="svgSharedWalls" x="110" y="164" text-anchor="middle" fill="var(--success)" font-size="12" font-weight="bold"></text>
+            </svg>
+          </div>
+          <div class="col-7 stack-sm">
+            <div data-i18n="s3MathTitle" style="font-weight: 800;"></div>
+            <p data-i18n-html="s3MathDesc" class="text-sm text-muted"></p>
+            <div class="er-grid-2 mt-1">
+              <div>
+                <div data-i18n="s3ChosenShape" class="er-label"></div>
+                <div id="selectedShapeBadge" class="er-input text-xs text-muted"></div>
+              </div>
+              <div>
+                <label for="honeycombAnswer" data-i18n="s3WallsPrompt" class="er-label"></label>
+                <div style="display: flex; gap: 8px;">
+                  <input id="honeycombAnswer" type="number" min="1" max="50" class="er-input font-mono" />
+                  <button id="checkHoneycombBtn" type="button" data-i18n="checkBtn" class="er-btn-primary" style="padding: 10px 16px;"></button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div id="feedback-2" class="hidden"></div>
+      </article>
+
+      <!-- STATION 4 -->
+      <article id="station-3" class="station-panel er-card stack-md anim-pop hidden">
+        <div class="flex-between" style="border-bottom: 1px solid var(--border); padding-bottom: 14px;">
+          <div>
+            <div data-i18n="s4Tag" class="text-xs" style="color: var(--primary); font-weight: 800;"></div>
+            <h2 data-i18n="s4Title" style="font-size: 1.25rem; font-weight: 900; margin-top: 4px;"></h2>
+            <p data-i18n-html="s4Desc" class="text-sm text-muted mt-1"></p>
+          </div>
+          <button type="button" onclick="showHint(3)" data-i18n="hintBtn" class="er-btn-ghost"></button>
+        </div>
+        <div id="hint-3" class="er-hint hidden"></div>
+        <div class="er-grid-12">
+          <div class="col-7 er-subcard">
+            <svg viewBox="0 0 360 220" style="width: 100%; height: auto;" role="img" aria-label="Passive cooling building">
+              <circle cx="315" cy="34" r="18" fill="var(--accent)"/>
+              <text x="315" y="66" text-anchor="middle" fill="var(--warning)" font-size="12" font-weight="bold">40°C</text>
+              <rect x="155" y="18" width="50" height="44" fill="var(--card)" stroke="var(--border)" stroke-width="3"/>
+              <rect id="chimneyCap" x="150" y="14" width="60" height="8" rx="3" fill="var(--error)"/>
+              <rect id="buildingWalls" x="65" y="62" width="230" height="135" rx="10" fill="var(--card)" stroke="var(--border)" stroke-width="4"/>
+              <rect id="ventLeft" x="59" y="156" width="12" height="24" rx="2" fill="var(--error)"/>
+              <rect id="ventRight" x="289" y="156" width="12" height="24" rx="2" fill="var(--error)"/>
+              <g id="coolArrows" opacity="0">
+                <path d="M 28 168 L 95 168" stroke="var(--primary-light)" stroke-width="3" class="anim-flow"/>
+                <path d="M 332 168 L 265 168" stroke="var(--primary-light)" stroke-width="3" class="anim-flow"/>
+                <text id="svgCoolAir" x="42" y="154" fill="var(--primary)" font-size="12" font-weight="bold"></text>
+              </g>
+              <g id="hotArrows" opacity="0">
+                <path d="M 180 140 L 180 6" stroke="var(--error)" stroke-width="3" class="anim-flow"/>
+                <text id="svgHotAir" x="242" y="34" fill="var(--error)" font-size="12" font-weight="bold"></text>
+              </g>
+              <rect x="122" y="96" width="116" height="52" rx="12" fill="var(--background)" stroke="var(--border)" stroke-width="2"/>
+              <text id="svgRoomTempLbl" x="180" y="114" text-anchor="middle" fill="var(--muted-foreground)" font-size="12"></text>
+              <text id="indoorTempSvg" x="180" y="138" text-anchor="middle" fill="var(--error)" font-size="20" font-weight="bold">36°C</text>
+              <line x1="20" y1="198" x2="340" y2="198" stroke="var(--muted-foreground)" stroke-width="3"/>
+            </svg>
+          </div>
+          <div class="col-5 stack-sm">
+            <label class="er-subcard flex-between" style="cursor: pointer;">
+              <div>
+                <div data-i18n="s4Ctrl1" style="font-weight: 800; font-size: 0.9rem;"></div>
+                <div data-i18n="s4Ctrl1Sub" class="text-xs text-muted"></div>
+              </div>
+              <input id="ctrlVents" type="checkbox" style="width: 20px; height: 20px; accent-color: var(--primary);" />
+            </label>
+            <label class="er-subcard flex-between" style="cursor: pointer;">
+              <div>
+                <div data-i18n="s4Ctrl2" style="font-weight: 800; font-size: 0.9rem;"></div>
+                <div data-i18n="s4Ctrl2Sub" class="text-xs text-muted"></div>
+              </div>
+              <input id="ctrlChimney" type="checkbox" style="width: 20px; height: 20px; accent-color: var(--primary);" />
+            </label>
+            <label class="er-subcard flex-between" style="cursor: pointer;">
+              <div>
+                <div data-i18n="s4Ctrl3" style="font-weight: 800; font-size: 0.9rem;"></div>
+                <div data-i18n="s4Ctrl3Sub" class="text-xs text-muted"></div>
+              </div>
+              <input id="ctrlWalls" type="checkbox" style="width: 20px; height: 20px; accent-color: var(--primary);" />
+            </label>
+            <div class="er-card flex-between text-xs" style="padding: 10px 14px;">
+              <span data-i18n="s4AcLbl"></span>
+              <strong data-i18n="s4AcVal" style="color: var(--success);"></strong>
+            </div>
+            <button id="checkTermiteBtn" type="button" data-i18n="s4CheckBtn" class="er-btn-primary" style="width: 100%;"></button>
+          </div>
+        </div>
+        <div id="feedback-3" class="hidden"></div>
+      </article>
+
+      <!-- STATION 5 -->
+      <article id="station-4" class="station-panel er-card stack-md anim-pop hidden">
+        <div class="flex-between" style="border-bottom: 1px solid var(--border); padding-bottom: 14px;">
+          <div>
+            <div data-i18n="s5Tag" class="text-xs" style="color: var(--primary); font-weight: 800;"></div>
+            <h2 data-i18n="s5Title" style="font-size: 1.25rem; font-weight: 900; margin-top: 4px;"></h2>
+            <p data-i18n-html="s5Desc" class="text-sm text-muted mt-1"></p>
+          </div>
+          <button type="button" onclick="showHint(4)" data-i18n="hintBtn" class="er-btn-ghost"></button>
+        </div>
+        <div id="hint-4" class="er-hint hidden"></div>
+
+        <div class="er-subcard stack-sm">
+          <div data-i18n="s5RiddleTitle" style="font-weight: 800;"></div>
+          <p data-i18n-html="s5RiddleDesc" class="text-sm text-muted"></p>
+          <div class="er-grid-3">
+            <button type="button" data-beetle="penguin" data-i18n="optPenguin" class="beetle-btn er-option-btn" style="text-align: center;"></button>
+            <button type="button" data-beetle="beetle" data-i18n="optBeetle" class="beetle-btn er-option-btn" style="text-align: center;"></button>
+            <button type="button" data-beetle="dolphin" data-i18n="optDolphin" class="beetle-btn er-option-btn" style="text-align: center;"></button>
+          </div>
+          <div id="beetleFeedback" class="hidden"></div>
+        </div>
+
+        <div class="er-subcard keypad-box">
+          <div style="text-align: center; margin-bottom: 12px;">
+            <div data-i18n="keypadTitle" style="font-weight: 900;"></div>
+            <div data-i18n="keypadSub" class="text-xs text-muted"></div>
+          </div>
+          <div id="keypadDisplay" class="keypad-display">_____</div>
+          <div class="keypad-grid">
+            <button type="button" onclick="pressKey('1')" class="keypad-btn">1</button>
+            <button type="button" onclick="pressKey('2')" class="keypad-btn">2</button>
+            <button type="button" onclick="pressKey('3')" class="keypad-btn">3</button>
+            <button type="button" onclick="pressKey('4')" class="keypad-btn">4</button>
+            <button type="button" onclick="pressKey('5')" class="keypad-btn">5</button>
+            <button type="button" onclick="pressKey('6')" class="keypad-btn">6</button>
+            <button type="button" onclick="pressKey('7')" class="keypad-btn">7</button>
+            <button type="button" onclick="pressKey('8')" class="keypad-btn">8</button>
+            <button type="button" onclick="pressKey('9')" class="keypad-btn">9</button>
+            <button type="button" onclick="clearKeypad()" data-i18n="keyClear" class="keypad-btn clear"></button>
+            <button type="button" onclick="pressKey('0')" class="keypad-btn">0</button>
+            <button type="button" onclick="submitVaultCode()" data-i18n="keyUnlock" class="keypad-btn submit"></button>
+          </div>
+          <div id="feedback-4" class="hidden mt-2"></div>
+        </div>
+      </article>
+
+      <div class="flex-between no-print">
+        <button id="prevStationBtn" type="button" data-i18n="prevBtn" class="er-btn-ghost"></button>
+        <button id="nextStationBtn" type="button" data-i18n="nextBtn" class="er-btn-primary"></button>
+      </div>
+    </section>
+
+    <!-- VICTORY SCREEN -->
+    <section id="victoryScreen" class="hidden anim-pop">
+      <div id="certCard" class="er-card stack-md" style="text-align: center; border: 2px solid var(--primary); padding: 36px 24px;">
+        <div style="font-size: 3rem;">🏆</div>
+        <div>
+          <div data-i18n="certOrg" class="text-xs" style="color: var(--primary); font-weight: 800;"></div>
+          <h2 data-i18n="certTitle" style="font-size: 1.8rem; font-weight: 900; margin-top: 6px;"></h2>
+          <p data-i18n="certSub" class="text-sm text-muted"></p>
+        </div>
+        <div class="er-subcard" style="max-width: 480px; width: 100%; margin: 0 auto;">
+          <div data-i18n="certAwarded" class="text-xs text-muted"></div>
+          <div id="certName" style="font-size: 1.45rem; font-weight: 900; color: var(--primary); margin: 4px 0;"></div>
+          <div id="certGrade" class="text-xs text-muted" style="font-weight: 700;"></div>
+        </div>
+        <div class="er-grid-3" style="max-width: 480px; width: 100%; margin: 0 auto;">
+          <div class="er-subcard">
+            <div data-i18n="certTimeLbl" class="text-xs text-muted"></div>
+            <div id="certTime" class="font-mono" style="font-size: 1.1rem; font-weight: 900;">00:00</div>
+          </div>
+          <div class="er-subcard">
+            <div data-i18n="certHintsLbl" class="text-xs text-muted"></div>
+            <div id="certHints" class="font-mono" style="font-size: 1.1rem; font-weight: 900;">0</div>
+          </div>
+          <div class="er-subcard">
+            <div data-i18n="certRatingLbl" class="text-xs text-muted"></div>
+            <div id="certStars" style="font-size: 1.1rem; font-weight: 900;">⭐⭐⭐</div>
+          </div>
+        </div>
+        <p data-i18n="certSummary" class="text-xs text-muted" style="max-width: 580px; margin: 0 auto;"></p>
+        <div class="no-print" style="display: flex; flex-wrap: wrap; justify-content: center; gap: 10px;">
+          <button type="button" onclick="window.print()" data-i18n="printBtn" class="er-btn-primary"></button>
+          <a id="otherRoomLink" href="climate-change.html" data-i18n="otherRoomBtn" class="er-btn-primary er-btn-success"></a>
+          <button type="button" onclick="window.location.reload()" data-i18n="replayBtn" class="er-btn-ghost"></button>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <script>
+    const MASTER_CODE = ['4', '7', '6', '2', '9'];
+    const I18N = {
+      ar: {
+        pageTitle: 'مختبر الطبيعة الذكي — المحاكاة الحيوية | مدرسة مشيرفة',
+        headerTitle: 'مختبر الطبيعة الذكي — المحاكاة الحيوية',
+        headerSub: 'مدرسة مشيرفة الابتدائية • مسار STEM (إسرائيل ريئاليت)',
+        soundOn: '🔊 صوت', soundOff: '🔇 صامت', backHub: '← بوابة الغرف',
+        introBadge: 'غرفة الهروب #1 • المحاكاة الحيوية (البيوميميكري)',
+        introHeading: 'باب مختبر الطبيعة أُغلق! هل تستطيع فكّ الأقفال الخمسة بإلهام الطبيعة؟',
+        introDesc: 'أثناء زيارتكم لـ <strong>مختبر الطبيعة الذكي (BioLab)</strong> في مدرسة مشيرفة، تعطل القفل الإلكتروني وأُغلقت البوابة تلقائيًا. استخدموا التفكير العلمي والرياضي والهندسي (<strong>STEM</strong>) لاجتياز <strong>5 محطات تفاعلية</strong> وجمع <strong>رمز الخروج السري</strong> المكوّن من 5 أرقام.',
+        stemS: 'S — علوم', stemSDesc: 'أسرار الكائنات',
+        stemT: 'T — تكنولوجيا', stemTDesc: 'محاكيات ذكية',
+        stemE: 'E — هندسة', stemEDesc: 'تصميم مستدام',
+        stemM: 'M — رياضيات', stemMDesc: 'أشكال وحسابات',
+        labelName: 'اسم الطالب / اسم المجموعة', namePlaceholder: 'مثال: فريق المخترعين — أحمد وليان', defaultTeam: 'فريق مدرسة مشيرفة',
+        labelGrade: 'الصف', grades: ['الصف الثالث', 'الصف الرابع', 'الصف الخامس', 'الصف السادس', 'مجموعة مشتركة'],
+        startBtn: 'ابدأ المهمة الآن ←', notebookTitle: '📓 مفكرة الرمز السري:',
+        hintBtn: '💡 تلميح', prevBtn: '→ المحطة السابقة', nextBtn: 'المحطة التالية ←', checkBtn: 'تحقق',
+        stations: ['1. المطابقة', '2. الرفراف والقطار', '3. خلايا النحل', '4. تلال النمل', '5. القفل النهائي'],
+        hints: [
+          '💡 تلميح 1: بذور الأرقطيون تلتصق بالملابس بخطافات دقيقة تمامًا مثل الفيلكرو! وطائر الرفراف يغوص في الماء دون رذاذ بفضل منقاره الطويل المدبب.',
+          '💡 تلميح 2: اختر شكل "منقار الرفراف" وحرّك شريط الطول إلى 14 مترًا أو أكثر حتى ينخفض صوت النفق تحت 70 ديسيبل.',
+          '💡 تلميح 3: النحل يختار المسدّس المنتظم لأنه بلا فراغات ويستهلك أقل شمع. ولحساب الجدران: 18 جدارًا ناقص 3 جدران مشتركة = 15 جدارًا!',
+          '💡 تلميح 4: الهواء الساخن يرتفع للأعلى والهواء البارد يدخل من الأسفل — فعّل العناصر الثلاثة معًا لتحصل على 23°C.',
+          '💡 تلميح 5: خنفساء صحراء ناميب تجمع الضباب على ظهرها! ثم أدخل الأرقام الخمسة من مفكرة الرمز السري بالترتيب.'
+        ],
+        s1Tag: 'المحطة 1 من 5 • علوم وتكنولوجيا', s1Title: '🔍 لوحة المطابقة: من الطبيعة إلى الاختراع',
+        s1Desc: 'اضغط على <strong>كائن من الطبيعة</strong> ثم اضغط على <strong>الاختراع البشري</strong> المستوحى منه لمطابقة الأزواج الأربعة.',
+        s1ColNature: '🌿 إلهام من الطبيعة', s1ColInv: '⚙️ اختراع الإنسان',
+        nature: [
+          { id: 'burdock', icon: '🌿', title: 'بذور نبات الأرقطيون', sub: 'خطافات مجهرية تلتصق بالفراء والملابس' },
+          { id: 'kingfisher', icon: '🐦', title: 'منقار طائر الرفراف', sub: 'طويل وانسيابي يغوص في الماء بلا رذاذ' },
+          { id: 'lotus', icon: '🪷', title: 'ورقة زهرة اللوتس', sub: 'سطح دقيق ينزلق عنه الماء والأوساخ' },
+          { id: 'shark', icon: '🦈', title: 'جلد سمك القرش', sub: 'حراشف صغيرة تقلّل مقاومة الماء' }
+        ],
+        inventions: [
+          { id: 'lotus', icon: '🏠', title: 'طلاء وزجاج ذاتي التنظيف', sub: 'تتدحرج عنه قطرات المطر وتنظّفه تلقائيًا' },
+          { id: 'shark', icon: '🏊', title: 'بدلات سباحة وهياكل سفن سريعة', sub: 'تقلّل الاحتكاك وتوفّر الطاقة' },
+          { id: 'burdock', icon: '👟', title: 'شريط الفيلكرو اللاصق', sub: 'يُستخدم في الأحذية والحقائب بدل الأربطة' },
+          { id: 'kingfisher', icon: '🚄', title: 'مقدمة القطار الياباني السريع', sub: 'تخترق الهواء والأنفاق بهدوء وكفاءة' }
+        ],
+        s1ErrPick: 'اختر أولًا بطاقة من عمود "إلهام من الطبيعة" على اليمين!',
+        s1ErrWrong: 'ليست هذه المطابقة الصحيحة — فكّر في الشكل والوظيفة المتشابهين وحاول مجددًا!',
+        s1Win: 'أحسنتم! طابقتم جميع ابتكارات المحاكاة الحيوية بنجاح',
+        s2Tag: 'المحطة 2 من 5 • فيزياء وهندسة', s2Title: '🚄 محاكي القطار السريع ومنقار طائر الرفراف',
+        s2Desc: 'اختر <strong>شكل المقدمة الصحيح</strong> واضبط <strong>طول المقدمة الانسيابية</strong> لتقليل الضوضاء تحت <strong>70 ديسيبل</strong> وتوفير <strong>15%</strong> من الطاقة.',
+        s2Step1: '1. اختر شكل مقدمة القطار:', noseFlat: '⬛ مسطّح', noseRound: '🔵 دائري', noseKingfisher: '🐦 منقار الرفراف',
+        s2Step2: '2. طول المقدمة الانسيابية:', meterUnit: 'متر', lenShort: 'قصير (3 م)', lenMed: 'متوسط (10 م)', lenLong: 'طويل انسيابي (18 م)',
+        noiseLbl: 'الضوضاء (الهدف: أقل من 70)', energyLbl: 'توفير الكهرباء (الهدف: 15%+)', testTrainBtn: '🚀 اختبر القطار في النفق',
+        svgTrainOk: 'انسيابية مثالية! تصميم الرفراف نجح ✅', svgTrainMed: 'انسيابية متوسطة — الضوضاء ما زالت مرتفعة', svgTrainBad: 'موجة صدمة عالية! ضغط هواء قوي ⚠️',
+        s2Win: (n, s) => `تصميم هندسي رائع! انخفضت الضوضاء إلى ${n} ديسيبل ووفّرت ${s}% من الطاقة`,
+        s2Err: (n, s) => `النتيجة (${n} dB وتوفير ${s}%) لم تحقق الهدف بعد! جرّب شكل منقار الرفراف مع مقدمة أطول.`,
+        s3Tag: 'المحطة 3 من 5 • رياضيات وهندسة حيوية', s3Title: '🐝 لغز هندسة خلية النحل',
+        s3Desc: 'قارن بين الأشكال الهندسية الثلاثة لاختيار الشكل الأمثل، ثم احسب عدد الجدران الشمعية في المخطط الهندسي.',
+        shapeCircle: 'دوائر متجاورة', shapeCircleSub: 'فراغات مهدرة: <strong style="color:var(--error);">9.3%</strong>',
+        shapeSquare: 'مربعات متلاصقة', shapeSquareSub: 'شمع أعلى (+8%) • 0% فراغات',
+        shapeHex: 'مسدّسات منتظمة', shapeHexSub: '0% فراغات • <strong style="color:var(--success);">أقل شمع!</strong>',
+        svgSharedWalls: 'الجدران الخضراء = 3 جدران مشتركة', s3MathTitle: '🧮 الحساب الهندسي الذكي:',
+        s3MathDesc: 'الخلية السداسية الواحدة لها <strong>6 جدران</strong>. لو كانت الخلايا الثلاث منفصلة لاحتاج النحل <strong>18 جدارًا</strong> (3 × 6). لكن عند التصاقها كما في الرسم تشترك معًا في <strong>3 جدران خضراء</strong>. كم جدارًا إجماليًا في الرسم؟',
+        s3ChosenShape: 'الشكل المختار:', s3PickPrompt: 'اختر الشكل الأمثل من الأعلى ↑', s3WallsPrompt: 'إجمالي عدد الجدران:', s3Placeholder: 'العدد',
+        shapeNames: { circle: 'دوائر متجاورة', square: 'مربعات متلاصقة', hexagon: 'مسدّسات منتظمة ✅' },
+        s3ErrShape: 'تأكد أولًا من اختيار المسدّسات المنتظمة!', s3ErrMath: 'تحقق من الحساب: 3 خلايا × 6 جدران = 18، نطرح 3 جدران مشتركة.',
+        s3Win: 'إجابة رياضية دقيقة (18 − 3 = 15 جدارًا)',
+        s4Tag: 'المحطة 4 من 5 • هندسة معمارية واستدامة', s4Title: '🏛️ تكييف المدرسة بلا كهرباء (تلال النمل الأبيض)',
+        s4Desc: 'حرارة الجو بالخارج <strong>40°C</strong> والصف <strong>36°C</strong>! فعّل آليات التبريد الطبيعي لخفض حرارة الصف إلى <strong>23°C</strong> دون كهرباء.',
+        svgCoolAir: 'هواء بارد', svgHotAir: 'خروج الهواء الساخن ↑', svgRoomTempLbl: 'حرارة الصف',
+        s4Ctrl1: '1. فتحات سفلية مظلّلة', s4Ctrl1Sub: 'إدخال هواء بارد من الأسفل',
+        s4Ctrl2: '2. مدخنة علوية مفتوحة', s4Ctrl2Sub: 'سحب الهواء الساخن للأعلى',
+        s4Ctrl3: '3. جدران حرارية سميكة', s4Ctrl3Sub: 'عزل حرارة الشمس مثل تل النمل',
+        s4AcLbl: 'استهلاك الكهرباء:', s4AcVal: '0% (تبريد طبيعي!)', s4CheckBtn: '✅ تثبيت التصميم وفحص الحرارة',
+        s4Win: 'ممتاز! انخفضت حرارة الصف إلى 23°C بالتبريد الطبيعي المستوحى من تلال النمل الأبيض',
+        s4Err: (t) => `حرارة الصف ما زالت ${t}°C — فعّل جميع عناصر التهوية والعزل لخفضها إلى 23°C.`,
+        s5Tag: 'المحطة 5 من 5 • التحدي النهائي وفتح البوابة', s5Title: '🔐 لغز قطرات الندى والقفل الإلكتروني النهائي',
+        s5Desc: 'أجب عن اللغز الأخير لكشف الرقم الخامس، ثم أدخل الرمز السري الكامل لفتح بوابة المختبر.',
+        s5RiddleTitle: '💧 تحدّي التصميم البيئي:',
+        s5RiddleDesc: 'نريد ابتكار <strong>شبكة تجمع مياه الشرب من الضباب</strong> في الصحراء الجافة. أي كائن حي يلهمنا بظهره المغطّى بنتوءات دقيقة تجمع قطرات الندى؟',
+        optPenguin: '🐧 البطريق الإمبراطوري', optBeetle: '🪲 خنفساء صحراء ناميب', optDolphin: '🐬 الدلفين الأطلسي',
+        beetleOk: (d) => `✅ رائع! خنفساء صحراء ناميب تلهمنا جمع المياه من الضباب! الرقم السري #5 هو: <strong class="font-mono" style="padding:2px 8px;border-radius:6px;background:#fff;border:1px solid var(--success);">${d}</strong>`,
+        beetleErr: '❌ حاول مرة أخرى — فكّر في كائن صحراوي يجمع قطرات الضباب على ظهره!',
+        keypadTitle: 'لوحة القفل الإلكتروني لبوابة المختبر', keypadSub: 'أدخل الأرقام الخمسة بالترتيب (من اليسار إلى اليمين)',
+        keyClear: 'مسح', keyUnlock: 'فتح 🔓',
+        errIncomplete: 'أكمل حل المحطات السابقة أولًا لتثبيت جميع الأقفال الخمسة!',
+        errCode: 'الرمز غير صحيح! راجع الأرقام الخمسة في مفكرة الرمز السري بالأعلى.',
+        digitUnlocked: (msg, n, d) => `🎉 ${msg} — الرقم السري #${n} هو: <strong class="font-mono" style="padding:2px 8px;border-radius:6px;background:#fff;border:1px solid var(--success);">${d}</strong>`,
+        goNextStation: (n) => `انتقل للمحطة ${n} ←`,
+        certOrg: 'مدرسة مشيرفة الابتدائية • برنامج «إسرائيل ريئاليت»', certTitle: 'شهادة إنجاز — عالِم المحاكاة الحيوية!',
+        certSub: 'تم فكّ جميع أقفال مختبر الطبيعة الذكي بنجاح باهر', certAwarded: 'تُمنح هذه الشهادة بفخر إلى:',
+        certTimeLbl: 'الزمن', certHintsLbl: 'التلميحات', certRatingLbl: 'التقييم',
+        certSummary: 'تعلّمتم اليوم كيف تلهمنا الطبيعة ابتكارات هندسية مذهلة: شريط الفيلكرو من الأرقطيون، القطار الانسيابي من الرفراف، الكفاءة الهندسية من خلايا النحل، التبريد الطبيعي من تلال النمل الأبيض، وجمع المياه من خنفساء الصحراء!',
+        printBtn: '🖨️ طباعة الشهادة', otherRoomBtn: '🌍 انتقل لغرفة التغيّرات المناخية ←', replayBtn: '🔄 العب مرة أخرى'
+      },
+      he: {
+        pageTitle: 'מעבדת הטבע החכמה — ביומימיקרי | בית ספר מושירפה',
+        headerTitle: 'מעבדת הטבע החכמה — ביומימיקרי',
+        headerSub: 'בית הספר היסודי מושירפה • מסלול STEM (ישראל ראלית)',
+        soundOn: '🔊 צליל', soundOff: '🔇 מושתק', backHub: '← שער החדרים',
+        introBadge: 'חדר בריחה #1 • ביומימיקרי (חיקוי הטבע)',
+        introHeading: 'דלת מעבדת הטבע ננעלה! האם תצליחו לפצח 5 מנעולים בהשראת הטבע?',
+        introDesc: 'במהלך ביקורכם ב<strong>מעבדת הטבע החכמה (BioLab)</strong> של בית ספר מושירפה, המנעול האלקטרוני ננעל אוטומטית. השתמשו בחשיבת <strong>STEM</strong> בין-תחומית כדי לעבור <strong>5 תחנות אינטראקטיביות</strong> ולאסוף את <strong>קוד היציאה הסודי</strong> בן 5 ספרות.',
+        stemS: 'S — מדע', stemSDesc: 'סודות היצורים',
+        stemT: 'T — טכנולוגיה', stemTDesc: 'סימולטורים חכמים',
+        stemE: 'E — הנדסה', stemEDesc: 'תכנון בר-קיימא',
+        stemM: 'M — מתמטיקה', stemMDesc: 'צורות וחישובים',
+        labelName: 'שם התלמיד/ה או שם הקבוצה', namePlaceholder: 'לדוגמה: צוות הממציאים — נועה ויוסף', defaultTeam: 'צוות בית ספר מושירפה',
+        labelGrade: 'כיתה', grades: ["כיתה ג'", "כיתה ד'", "כיתה ה'", "כיתה ו'", 'קבוצה מעורבת'],
+        startBtn: 'התחילו במשימה ←', notebookTitle: '📓 פנקס הקוד הסודי:',
+        hintBtn: '💡 רמז', prevBtn: '→ תחנה קודמת', nextBtn: 'לתחנה הבאה ←', checkBtn: 'בדיקה',
+        stations: ['1. התאמה', '2. שלדג ורכבת', '3. חלת הדבש', '4. תלי טרמיטים', '5. המנעול הסופי'],
+        hints: [
+          '💡 רמז 1: זרעי צמח הלפה נצמדים לבגדים בעזרת קרסים זעירים ממש כמו סקוץ\' (ולקרו)! והשלדג צולל למים ללא התזה בזכות מקורו הארוך והחד.',
+          '💡 רמז 2: בחרו בצורת "מקור השלדג" והזיזו את אורך החרטום ל-14 מטר או יותר עד שהרעש יירד מתחת ל-70 דציבל.',
+          '💡 רמז 3: דבורים בוחרות במשושה כי אין בו רווחים והוא דורש הכי מעט שעווה. לחישוב הדפנות: 18 דפנות פחות 3 דפנות משותפות = 15 דפנות!',
+          '💡 רמז 4: אוויר חם עולה למעלה ואוויר קריר נכנס מלמטה — הפעילו את כל שלושת הרכיבים יחד כדי להגיע ל-23°C.',
+          '💡 רמז 5: חיפושית מדבר נמיב אוספת טיפות ערפל על גבה! לאחר מכן הזינו את 5 הספרות מפנקס הקוד הסודי לפי הסדר.'
+        ],
+        s1Tag: 'תחנה 1 מתוך 5 • מדע וטכנולוגיה', s1Title: '🔍 לוח ההתאמה: מהטבע אל ההמצאה',
+        s1Desc: 'לחצו על <strong>יצור מהטבע</strong> ולאחר מכן על <strong>ההמצאה האנושית</strong> שנוצרה בהשראתו כדי להתאים את 4 הזוגות.',
+        s1ColNature: '🌿 השראה מהטבע', s1ColInv: '⚙️ המצאה אנושית',
+        nature: [
+          { id: 'burdock', icon: '🌿', title: 'זרעי צמח הלפה (ברדוק)', sub: 'קרסים מיקרוסקופיים הנצמדים לפרווה ולבגדים' },
+          { id: 'kingfisher', icon: '🐦', title: 'מקור השלדג', sub: 'ארוך וחד, צולל למים ללא התזה' },
+          { id: 'lotus', icon: '🪷', title: 'עלה הלוטוס', sub: 'משטח מיקרוסקופי דוחה מים ולכלוך' },
+          { id: 'shark', icon: '🦈', title: 'עור הכריש', sub: 'קשקשים זעירים המפחיתים התנגדות מים' }
+        ],
+        inventions: [
+          { id: 'lotus', icon: '🏠', title: 'צבע וזכוכית בניקוי עצמי', sub: 'טיפות גשם מחליקות עליהם ומנקות אוטומטית' },
+          { id: 'shark', icon: '🏊', title: 'חליפות שחייה וספינות מהירות', sub: 'מפחיתות חיכוך וחוסכות אנרגיה' },
+          { id: 'burdock', icon: '👟', title: 'סרט סקוץ\' (ולקרו)', sub: 'משמש לנעליים ותיקים במקום שרוכים' },
+          { id: 'kingfisher', icon: '🚄', title: 'חרטום רכבת הקליע היפנית', sub: 'חודר מנהרות בשקט וביעילות גבוהה' }
+        ],
+        s1ErrPick: 'בחרו קודם כרטיסייה מעמודת "השראה מהטבע" מימין!',
+        s1ErrWrong: 'זו אינה ההתאמה הנכונה — חִשבו על הצורה והתפקוד הדומים ונסו שוב!',
+        s1Win: 'כל הכבוד! התאמתם בהצלחה את כל המצאות הביומימיקרי',
+        s2Tag: 'תחנה 2 מתוך 5 • פיזיקה והנדסה', s2Title: '🚄 סימולטור רכבת הקליע ומקור השלדג',
+        s2Desc: 'בחרו את <strong>צורת החרטום הנכונה</strong> וכוונו את <strong>אורך החרטום האווירודינמי</strong> להורדת הרעש מתחת ל-<strong>70 דציבל</strong> וחיסכון של <strong>15%</strong> אנרגיה.',
+        s2Step1: '1. בחרו את צורת חרטום הרכבת:', noseFlat: '⬛ שטוח', noseRound: '🔵 עגול', noseKingfisher: '🐦 מקור השלדג',
+        s2Step2: '2. אורך החרטום האווירודינמי:', meterUnit: 'מטר', lenShort: 'קצר (3 מ\')', lenMed: 'בינוני (10 מ\')', lenLong: 'ארוך (18 מ\')',
+        noiseLbl: 'רעש (יעד: מתחת ל-70)', energyLbl: 'חיסכון בחשמל (יעד: 15%+)', testTrainBtn: '🚀 בדקו את הרכבת במנהרה',
+        svgTrainOk: 'אווירודינמיקה מושלמת! עיצוב השלדג הצליח ✅', svgTrainMed: 'זרימה בינונית — הרעש עדיין גבוה', svgTrainBad: 'גל הלם חזק! לחץ אוויר גבוה ⚠️',
+        s2Win: (n, s) => `תכנון הנדסי מעולה! הרעש ירד ל-${n} דציבל וחסכתם ${s}% אנרגיה`,
+        s2Err: (n, s) => `התוצאה (${n} dB וחיסכון ${s}%) עדיין לא עומדת ביעד! נסו צורת מקור שלדג עם חרטום ארוך יותר.`,
+        s3Tag: 'תחנה 3 מתוך 5 • מתמטיקה והנדסה ביולוגית', s3Title: '🐝 חידת הגיאומטריה של חלת הדבש',
+        s3Desc: 'השוו בין שלוש הצורות הגיאומטריות לבחירת הצורה המיטבית, ולאחר מכן חשבו את מספר דפנות השעווה בשרטוט.',
+        shapeCircle: 'עיגולים צמודים', shapeCircleSub: 'שטח מבוזבז: <strong style="color:var(--error);">9.3%</strong>',
+        shapeSquare: 'ריבועים צמודים', shapeSquareSub: 'יותר שעווה (+8%) • 0% רווחים',
+        shapeHex: 'משושים משוכללים', shapeHexSub: '0% רווחים • <strong style="color:var(--success);">הכי מעט שעווה!</strong>',
+        svgSharedWalls: 'דפנות ירוקות = 3 דפנות משותפות', s3MathTitle: '🧮 החישוב ההנדסי החכם:',
+        s3MathDesc: 'לכל תא משושה יש <strong>6 דפנות</strong>. לו 3 התאים היו נפרדים, הדבורים היו זקוקות ל-<strong>18 דפנות</strong> (3 × 6). אך כשהם צמודים בשרטוט הם חולקים <strong>3 דפנות ירוקות</strong>. כמה דפנות בסך הכול?',
+        s3ChosenShape: 'הצורה שנבחרה:', s3PickPrompt: 'בחרו את הצורה המיטבית למעלה ↑', s3WallsPrompt: 'מספר הדפנות הכולל:', s3Placeholder: 'מספר',
+        shapeNames: { circle: 'עיגולים צמודים', square: 'ריבועים צמודים', hexagon: 'משושים משוכללים ✅' },
+        s3ErrShape: 'בחרו קודם במשושים המשוכללים!', s3ErrMath: 'בדקו את החישוב: 3 תאים × 6 דפנות = 18, פחות 3 דפנות משותפות.',
+        s3Win: 'חישוב מדויק (18 − 3 = 15 דפנות)',
+        s4Tag: 'תחנה 4 מתוך 5 • אדריכלות ירוקה וקיימות', s4Title: '🏛️ קירור בית הספר ללא חשמל (תלי טרמיטים)',
+        s4Desc: 'בחוץ <strong>40°C</strong> ובכיתה <strong>36°C</strong>! הפעילו את מנגנוני הקירור הטבעי כדי להוריד את הטמפרטורה ל-<strong>23°C</strong> ללא חשמל.',
+        svgCoolAir: 'אוויר קריר', svgHotAir: 'פליטת אוויר חם ↑', svgRoomTempLbl: 'טמפ\' הכיתה',
+        s4Ctrl1: '1. פתחים תחתונים מוצלים', s4Ctrl1Sub: 'כניסת אוויר קריר מלמטה',
+        s4Ctrl2: '2. ארובה עליונה פתוחה', s4Ctrl2Sub: 'שאיבת אוויר חם כלפי מעלה',
+        s4Ctrl3: '3. קירות תרמיים עבים', s4Ctrl3Sub: 'בידוד מחום השמש כמו תל טרמיטים',
+        s4AcLbl: 'צריכת חשמל:', s4AcVal: '0% (קירור טבעי!)', s4CheckBtn: '✅ אישור התכנון ובדיקת הטמפרטורה',
+        s4Win: 'מצוין! טמפרטורת הכיתה ירדה ל-23°C בקירור פסיבי בהשראת תלי טרמיטים',
+        s4Err: (t) => `טמפרטורת הכיתה עדיין ${t}°C — הפעילו את כל רכיבי האוורור והבידוד להורדתה ל-23°C.`,
+        s5Tag: 'תחנה 5 מתוך 5 • האתגר הסופי ופתיחת הדלת', s5Title: '🔐 חידת טיפות הטל והמנעול האלקטרוני הסופי',
+        s5Desc: 'ענו על החידה האחרונה לגילוי הספרה החמישית, ולאחר מכן הזינו את הקוד המלא לפתיחת דלת המעבדה.',
+        s5RiddleTitle: '💧 אתגר תכנון סביבתי:',
+        s5RiddleDesc: 'אנו רוצים להמציא <strong>רשת שאוספת מי שתייה מהערפל</strong> במדבר היבש. איזה בעל חיים מעניק השראה בזכות גבו המכוסה בליטות שאוספות טיפות טל?',
+        optPenguin: '🐧 פינגווין קיסרי', optBeetle: '🪲 חיפושית מדבר נמיב', optDolphin: '🐬 דולפין אטלנטי',
+        beetleOk: (d) => `✅ נפלא! חיפושית מדבר נמיב העניקה השראה לאיסוף מים מערפל! הספרה #5 היא: <strong class="font-mono" style="padding:2px 8px;border-radius:6px;background:#fff;border:1px solid var(--success);">${d}</strong>`,
+        beetleErr: '❌ נסו שוב — חִשבו על יצור מדברי שאוסף טיפות ערפל על גבו!',
+        keypadTitle: 'לוח המקשים האלקטרוני של דלת המעבדה', keypadSub: 'הזינו את 5 הספרות לפי הסדר (משמאל לימין)',
+        keyClear: 'נקה', keyUnlock: 'פתח 🔓',
+        errIncomplete: 'השלימו קודם את כל התחנות הקודמות כדי לשחרר את כל 5 המנעולים!',
+        errCode: 'הקוד שגוי! בדקו את 5 הספרות בפנקס הקוד הסודי למעלה.',
+        digitUnlocked: (msg, n, d) => `🎉 ${msg} — הספרה הסודית #${n} היא: <strong class="font-mono" style="padding:2px 8px;border-radius:6px;background:#fff;border:1px solid var(--success);">${d}</strong>`,
+        goNextStation: (n) => `מעבר לתחנה ${n} ←`,
+        certOrg: 'בית הספר היסודי מושירפה • תוכנית "ישראל ראלית"', certTitle: 'תעודת הצטיינות — חוקרי הביומימיקרי!',
+        certSub: 'פיצחתם את כל מנעולי מעבדת הטבע החכמה בהצלחה רבה', certAwarded: 'תעודה זו מוענקת בגאווה ל:',
+        certTimeLbl: 'זמן', certHintsLbl: 'רמזים', certRatingLbl: 'דירוג',
+        certSummary: 'למדתם היום כיצד הטבע מעניק השראה להמצאות הנדסיות מופלאות: סקוץ\' מצמח הלפה, רכבת אווירודינמית מהשלדג, יעילות גיאומטרית מחלת הדבש, קירור טבעי מתלי טרמיטים ואיסוף מים מחיפושית המדבר!',
+        printBtn: '🖨️ הדפסת תעודה', otherRoomBtn: '🌍 מעבר לחדר שינויי אקלים ←', replayBtn: '🔄 שחקו שוב'
+      }
+    };
+
+    const initialLang = new URLSearchParams(window.location.search).get('lang') === 'he' ? 'he' : 'ar';
+    const state = {
+      lang: initialLang, playerName: '', gradeIdx: 2, currentStation: 0,
+      solved: [false, false, false, false, false], hintsUsed: new Set(),
+      seconds: 0, timerId: null, soundOn: true,
+      selectedNature: null, matchedPairs: new Set(),
+      noseType: 'flat', noseLen: 5, selectedShape: null, keypadInput: ''
+    };
+
+    let audioCtx = null;
+    function playTone(type) {
+      if (!state.soundOn) return;
+      try {
+        if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+        const now = audioCtx.currentTime;
+        const osc = audioCtx.createOscillator(), gain = audioCtx.createGain();
+        osc.connect(gain); gain.connect(audioCtx.destination);
+        if (type === 'ok') {
+          osc.frequency.setValueAtTime(523.25, now);
+          osc.frequency.exponentialRampToValueAtTime(783.99, now + 0.16);
+          gain.gain.setValueAtTime(0.11, now); gain.gain.exponentialRampToValueAtTime(0.001, now + 0.25);
+          osc.start(now); osc.stop(now + 0.25);
+        } else if (type === 'err') {
+          osc.type = 'triangle'; osc.frequency.setValueAtTime(220, now);
+          osc.frequency.exponentialRampToValueAtTime(150, now + 0.18);
+          gain.gain.setValueAtTime(0.11, now); gain.gain.exponentialRampToValueAtTime(0.001, now + 0.22);
+          osc.start(now); osc.stop(now + 0.22);
+        } else if (type === 'win') {
+          [523.25, 659.25, 783.99, 1046.5].forEach((f, i) => {
+            const o = audioCtx.createOscillator(), g = audioCtx.createGain();
+            o.connect(g); g.connect(audioCtx.destination);
+            o.frequency.setValueAtTime(f, now + i * 0.11);
+            g.gain.setValueAtTime(0.11, now + i * 0.11);
+            g.gain.exponentialRampToValueAtTime(0.001, now + i * 0.11 + 0.28);
+            o.start(now + i * 0.11); o.stop(now + i * 0.11 + 0.28);
+          });
+        } else {
+          osc.frequency.setValueAtTime(440, now);
+          gain.gain.setValueAtTime(0.05, now); gain.gain.exponentialRampToValueAtTime(0.001, now + 0.06);
+          osc.start(now); osc.stop(now + 0.06);
+        }
+      } catch (_) {}
+    }
+
+    function t() { return I18N[state.lang]; }
+
+    function setLang(lang) {
+      state.lang = lang;
+      document.documentElement.lang = lang;
+      document.title = t().pageTitle;
+      document.getElementById('langBtnAr').classList.toggle('active', lang === 'ar');
+      document.getElementById('langBtnHe').classList.toggle('active', lang === 'he');
+      const suffix = lang === 'he' ? '?lang=he' : '';
+      document.getElementById('hubBackLink').href = `index.html${suffix}`;
+      document.getElementById('otherRoomLink').href = `climate-change.html${suffix}`;
+
+      document.querySelectorAll('[data-i18n]').forEach((el) => {
+        const key = el.getAttribute('data-i18n');
+        if (typeof t()[key] === 'string') el.textContent = t()[key];
+      });
+      document.querySelectorAll('[data-i18n-html]').forEach((el) => {
+        const key = el.getAttribute('data-i18n-html');
+        if (typeof t()[key] === 'string') el.innerHTML = t()[key];
+      });
+
+      document.getElementById('playerName').placeholder = t().namePlaceholder;
+      document.getElementById('honeycombAnswer').placeholder = t().s3Placeholder;
+      document.getElementById('soundToggle').textContent = state.soundOn ? t().soundOn : t().soundOff;
+      document.getElementById('svgSharedWalls').textContent = t().svgSharedWalls;
+      document.getElementById('svgCoolAir').textContent = t().svgCoolAir;
+      document.getElementById('svgHotAir').textContent = t().svgHotAir;
+      document.getElementById('svgRoomTempLbl').textContent = t().svgRoomTempLbl;
+
+      const gradeSel = document.getElementById('playerGrade');
+      const prevIdx = gradeSel.selectedIndex >= 0 ? gradeSel.selectedIndex : state.gradeIdx;
+      gradeSel.innerHTML = '';
+      t().grades.forEach((g, idx) => {
+        const opt = document.createElement('option');
+        opt.value = String(idx); opt.textContent = g;
+        if (idx === prevIdx) opt.selected = true;
+        gradeSel.appendChild(opt);
+      });
+
+      const gradeLabel = t().grades[state.gradeIdx] || t().grades[2];
+      if (state.playerName) {
+        document.getElementById('playerBadge').textContent = `(${state.playerName} — ${gradeLabel})`;
+        document.getElementById('certGrade').textContent = gradeLabel;
+      }
+
+      state.hintsUsed.forEach((idx) => {
+        const box = document.getElementById(`hint-${idx}`);
+        if (!box.classList.contains('hidden')) box.textContent = t().hints[idx];
+      });
+
+      renderStepper();
+      renderStation1();
+      updateTrainSim();
+      document.getElementById('selectedShapeBadge').textContent = state.selectedShape ? t().shapeNames[state.selectedShape] : t().s3PickPrompt;
+      if (state.solved[4]) document.getElementById('beetleFeedback').innerHTML = t().beetleOk(MASTER_CODE[4]);
+    }
+
+    document.getElementById('soundToggle').addEventListener('click', () => {
+      state.soundOn = !state.soundOn;
+      document.getElementById('soundToggle').textContent = state.soundOn ? t().soundOn : t().soundOff;
+    });
+
+    function formatTime(sec) { return `${String(Math.floor(sec / 60)).padStart(2, '0')}:${String(sec % 60).padStart(2, '0')}`; }
+
+    document.getElementById('startForm').addEventListener('submit', (e) => {
+      e.preventDefault();
+      state.playerName = document.getElementById('playerName').value.trim() || t().defaultTeam;
+      state.gradeIdx = Number(document.getElementById('playerGrade').value) || 2;
+      document.getElementById('playerBadge').textContent = `(${state.playerName} — ${t().grades[state.gradeIdx]})`;
+      document.getElementById('introScreen').classList.add('hidden');
+      document.getElementById('gameScreen').classList.remove('hidden');
+      document.getElementById('stepperBar').classList.remove('hidden');
+      document.getElementById('hudTimer').classList.remove('hidden');
+      document.getElementById('hudProgress').classList.remove('hidden');
+      playTone('ok');
+      state.timerId = setInterval(() => {
+        state.seconds++;
+        document.getElementById('timerDisplay').textContent = formatTime(state.seconds);
+      }, 1000);
+      goToStation(0);
+    });
+
+    function renderStepper() {
+      let solvedCount = 0;
+      document.querySelectorAll('.step-pill').forEach((pill, idx) => {
+        const isCurrent = idx === state.currentStation, isSolved = state.solved[idx];
+        if (isSolved) solvedCount++;
+        pill.innerHTML = `${isSolved ? '✅' : isCurrent ? '🔓' : '🔒'} <span>${t().stations[idx]}</span>`;
+        pill.className = 'step-pill' + (isCurrent ? ' active' : isSolved ? ' solved' : '');
+        pill.onclick = () => goToStation(idx);
+      });
+      document.getElementById('locksCount').textContent = `${solvedCount} / 5`;
+      for (let i = 0; i < 5; i++) {
+        const slot = document.getElementById(`codeSlot-${i}`);
+        if (state.solved[i]) { slot.textContent = MASTER_CODE[i]; slot.classList.add('unlocked'); }
+      }
+    }
+
+    function goToStation(idx) {
+      state.currentStation = idx;
+      document.querySelectorAll('.station-panel').forEach((el, i) => el.classList.toggle('hidden', i !== idx));
+      document.getElementById('prevStationBtn').disabled = idx === 0;
+      document.getElementById('prevStationBtn').style.opacity = idx === 0 ? '0.45' : '1';
+      document.getElementById('nextStationBtn').classList.toggle('hidden', idx === 4);
+      renderStepper();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    document.getElementById('prevStationBtn').addEventListener('click', () => { if (state.currentStation > 0) goToStation(state.currentStation - 1); });
+    document.getElementById('nextStationBtn').addEventListener('click', () => { if (state.currentStation < 4) goToStation(state.currentStation + 1); });
+
+    function showHint(idx) {
+      state.hintsUsed.add(idx);
+      const box = document.getElementById(`hint-${idx}`);
+      box.textContent = t().hints[idx];
+      box.classList.remove('hidden');
+      playTone('click');
+    }
+
+    function unlockDigit(idx, message) {
+      const firstTime = !state.solved[idx];
+      state.solved[idx] = true;
+      const fb = document.getElementById(`feedback-${idx}`);
+      fb.className = 'er-feedback-ok';
+      fb.innerHTML = `
+        <span>${t().digitUnlocked(message, idx + 1, MASTER_CODE[idx])}</span>
+        ${idx < 4 ? `<button type="button" onclick="goToStation(${idx + 1})" class="er-btn-primary" style="padding: 7px 14px; font-size: 0.82rem;">${t().goNextStation(idx + 2)}</button>` : ''}
+      `;
+      if (firstTime) playTone('ok');
+      renderStepper();
+    }
+
+    function showError(idx, msg) {
+      const fb = document.getElementById(`feedback-${idx}`);
+      fb.className = 'er-feedback-err';
+      fb.textContent = `⚠️ ${msg}`;
+      playTone('err');
+    }
+
+    function renderStation1() {
+      const nWrap = document.getElementById('natureCards'), iWrap = document.getElementById('inventionCards');
+      nWrap.innerHTML = ''; iWrap.innerHTML = '';
+      t().nature.forEach((item) => {
+        const matched = state.matchedPairs.has(item.id), selected = state.selectedNature === item.id;
+        const btn = document.createElement('button');
+        btn.type = 'button'; btn.disabled = matched;
+        btn.className = 'er-option-btn' + (matched ? ' matched' : selected ? ' selected' : '');
+        btn.innerHTML = `<div style="display:flex;align-items:center;gap:10px;"><span style="font-size:1.4rem;">${item.icon}</span><div><div>${item.title} ${matched ? '✅' : ''}</div><div class="text-xs" style="opacity:0.82;font-weight:500;">${item.sub}</div></div></div>`;
+        btn.onclick = () => { state.selectedNature = item.id; playTone('click'); renderStation1(); };
+        nWrap.appendChild(btn);
+      });
+      t().inventions.forEach((item) => {
+        const matched = state.matchedPairs.has(item.id);
+        const btn = document.createElement('button');
+        btn.type = 'button'; btn.disabled = matched;
+        btn.className = 'er-option-btn' + (matched ? ' matched' : '');
+        btn.innerHTML = `<div style="display:flex;align-items:center;gap:10px;"><span style="font-size:1.4rem;">${item.icon}</span><div><div>${item.title} ${matched ? '✅' : ''}</div><div class="text-xs" style="opacity:0.82;font-weight:500;">${item.sub}</div></div></div>`;
+        btn.onclick = () => {
+          if (!state.selectedNature) { showError(0, t().s1ErrPick); return; }
+          if (state.selectedNature === item.id) {
+            state.matchedPairs.add(item.id); state.selectedNature = null; playTone('ok');
+            document.getElementById('feedback-0').className = 'hidden';
+            renderStation1();
+            if (state.matchedPairs.size === 4) unlockDigit(0, t().s1Win);
+          } else { showError(0, t().s1ErrWrong); }
+        };
+        iWrap.appendChild(btn);
+      });
+    }
+
+    function updateTrainSim() {
+      const len = state.noseLen, type = state.noseType;
+      document.getElementById('noseLengthVal').textContent = `${len} ${t().meterUnit}`;
+      document.querySelectorAll('.nose-btn').forEach((b) => b.classList.toggle('selected', b.dataset.nose === type));
+      let noise = 96, saving = 0;
+      const tipX = 275 - Math.round(len * 10);
+      const noseEl = document.getElementById('trainNose');
+      if (type === 'flat') {
+        noise = Math.max(88, 98 - Math.round(len * 0.4)); saving = 0;
+        noseEl.setAttribute('d', `M 275 62 L ${Math.max(225, tipX + 55)} 62 L ${Math.max(225, tipX + 55)} 128 L 275 128 Z`);
+      } else if (type === 'round') {
+        noise = Math.max(76, 90 - Math.round(len * 0.7)); saving = Math.min(8, Math.round(len * 0.45));
+        const cx = Math.max(175, tipX + 25);
+        noseEl.setAttribute('d', `M 275 62 Q ${cx} 62 ${cx} 95 Q ${cx} 128 275 128 Z`);
+      } else {
+        noise = Math.max(61, 86 - Math.round(len * 1.4)); saving = Math.min(20, Math.round(len * 1.1));
+        const bx = Math.max(95, tipX);
+        noseEl.setAttribute('d', `M 275 62 C ${bx + 70} 64 ${bx + 25} 86 ${bx} 102 C ${bx + 25} 118 ${bx + 80} 128 275 128 Z`);
+      }
+      const isOptimal = type === 'kingfisher' && noise < 70 && saving >= 15;
+      const noiseEl = document.getElementById('noiseReadout'), energyEl = document.getElementById('energyReadout');
+      noiseEl.textContent = `${noise} dB`;
+      noiseEl.style.color = noise < 70 ? 'var(--success)' : noise < 82 ? 'var(--warning)' : 'var(--error)';
+      document.getElementById('noiseBar').style.width = `${Math.min(100, Math.round(((noise - 55) / 45) * 100))}%`;
+      document.getElementById('noiseBar').style.background = noise < 70 ? 'var(--success)' : noise < 82 ? 'var(--warning)' : 'var(--error)';
+      energyEl.textContent = `${saving}%`;
+      energyEl.style.color = saving >= 15 ? 'var(--success)' : 'var(--muted-foreground)';
+      document.getElementById('energyBar').style.width = `${Math.max(4, Math.min(100, saving * 5))}%`;
+      document.getElementById('shockWaves').setAttribute('opacity', isOptimal ? '0' : type === 'round' ? '0.45' : '0.9');
+      const svgStatus = document.getElementById('tunnelSvgStatus');
+      svgStatus.textContent = isOptimal ? t().svgTrainOk : noise < 82 ? t().svgTrainMed : t().svgTrainBad;
+      svgStatus.setAttribute('fill', isOptimal ? 'var(--success)' : noise < 82 ? 'var(--warning)' : 'var(--error)');
+      return { isOptimal, noise, saving };
+    }
+
+    document.querySelectorAll('.nose-btn').forEach((b) => b.addEventListener('click', () => { state.noseType = b.dataset.nose; playTone('click'); updateTrainSim(); }));
+    document.getElementById('noseLength').addEventListener('input', (e) => { state.noseLen = Number(e.target.value); updateTrainSim(); });
+    document.getElementById('testTrainBtn').addEventListener('click', () => {
+      const res = updateTrainSim();
+      if (res.isOptimal) unlockDigit(1, t().s2Win(res.noise, res.saving));
+      else showError(1, t().s2Err(res.noise, res.saving));
+    });
+
+    document.querySelectorAll('.shape-card').forEach((c) => c.addEventListener('click', () => {
+      state.selectedShape = c.dataset.shape; playTone('click');
+      document.querySelectorAll('.shape-card').forEach((x) => x.classList.toggle('selected', x.dataset.shape === state.selectedShape));
+      document.getElementById('selectedShapeBadge').textContent = t().shapeNames[state.selectedShape];
+    }));
+    document.getElementById('checkHoneycombBtn').addEventListener('click', () => {
+      const val = Number(document.getElementById('honeycombAnswer').value);
+      if (state.selectedShape !== 'hexagon') { showError(2, t().s3ErrShape); return; }
+      if (val === 15) unlockDigit(2, t().s3Win);
+      else showError(2, t().s3ErrMath);
+    });
+
+    function updateTermiteSim() {
+      const vents = document.getElementById('ctrlVents').checked;
+      const chimney = document.getElementById('ctrlChimney').checked;
+      const walls = document.getElementById('ctrlWalls').checked;
+      let temp = 36; if (vents) temp -= 4; if (chimney) temp -= 5; if (walls) temp -= 4;
+      document.getElementById('chimneyCap').setAttribute('opacity', chimney ? '0' : '1');
+      document.getElementById('ventLeft').setAttribute('fill', vents ? 'var(--primary-light)' : 'var(--error)');
+      document.getElementById('ventRight').setAttribute('fill', vents ? 'var(--primary-light)' : 'var(--error)');
+      document.getElementById('buildingWalls').setAttribute('stroke-width', walls ? '10' : '4');
+      document.getElementById('buildingWalls').setAttribute('stroke', walls ? 'var(--warning)' : 'var(--border)');
+      document.getElementById('coolArrows').setAttribute('opacity', vents ? '1' : '0');
+      document.getElementById('hotArrows').setAttribute('opacity', chimney ? '1' : '0');
+      const tv = document.getElementById('indoorTempSvg');
+      tv.textContent = `${temp}°C`;
+      tv.setAttribute('fill', temp <= 24 ? 'var(--success)' : temp <= 30 ? 'var(--warning)' : 'var(--error)');
+      return temp;
+    }
+    ['ctrlVents', 'ctrlChimney', 'ctrlWalls'].forEach((id) => document.getElementById(id).addEventListener('change', () => { playTone('click'); updateTermiteSim(); }));
+    document.getElementById('checkTermiteBtn').addEventListener('click', () => {
+      const temp = updateTermiteSim();
+      if (temp <= 23) unlockDigit(3, t().s4Win);
+      else showError(3, t().s4Err(temp));
+    });
+
+    document.querySelectorAll('.beetle-btn').forEach((btn) => btn.addEventListener('click', () => {
+      const fb = document.getElementById('beetleFeedback');
+      if (btn.dataset.beetle === 'beetle') {
+        state.solved[4] = true;
+        fb.className = 'er-feedback-ok';
+        fb.innerHTML = t().beetleOk(MASTER_CODE[4]);
+        playTone('ok'); renderStepper();
+      } else {
+        fb.className = 'er-feedback-err';
+        fb.textContent = t().beetleErr;
+        playTone('err');
+      }
+    }));
+
+    function updateKeypadView() { document.getElementById('keypadDisplay').textContent = state.keypadInput.padEnd(5, '_'); }
+    function pressKey(d) { if (state.keypadInput.length >= 5) return; state.keypadInput += d; playTone('click'); updateKeypadView(); }
+    function clearKeypad() { state.keypadInput = ''; playTone('click'); updateKeypadView(); document.getElementById('feedback-4').className = 'hidden'; }
+    function submitVaultCode() {
+      const display = document.getElementById('keypadDisplay');
+      if (state.keypadInput === MASTER_CODE.join('')) {
+        if (!state.solved.every(Boolean)) { showError(4, t().errIncomplete); return; }
+        clearInterval(state.timerId); playTone('win');
+        document.getElementById('gameScreen').classList.add('hidden');
+        document.getElementById('stepperBar').classList.add('hidden');
+        document.getElementById('victoryScreen').classList.remove('hidden');
+        document.getElementById('certName').textContent = state.playerName;
+        document.getElementById('certGrade').textContent = t().grades[state.gradeIdx];
+        document.getElementById('certTime').textContent = formatTime(state.seconds);
+        document.getElementById('certHints').textContent = String(state.hintsUsed.size);
+        document.getElementById('certStars').textContent = state.hintsUsed.size === 0 ? '⭐⭐⭐' : state.hintsUsed.size <= 2 ? '⭐⭐' : '⭐';
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      } else {
+        display.classList.add('lock-shake'); setTimeout(() => display.classList.remove('lock-shake'), 360);
+        showError(4, t().errCode);
+      }
+    }
+
+    setLang(state.lang);
+    updateTermiteSim();
+  </script>
+</body>
+</html>

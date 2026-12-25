@@ -1,0 +1,989 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>مهمة إنقاذ الكوكب — التغيّرات المناخية | משימת הצלת כדור הארץ — שינויי אקלים</title>
+  <meta name="description" content="غرفة هروب رقمية ثنائية اللغة (عربي / עברית) في التغيّرات المناخية وفق نهج STEM لمدرسة مشيرفة الابتدائية." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&family=Heebo:wght@400;600;700;800;900&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="escape-theme.css" />
+  <style>html[lang="he"] body { font-family: 'Heebo', 'Cairo', system-ui, sans-serif; }</style>
+</head>
+<body>
+
+  <header class="er-header no-print">
+    <div class="er-header-inner">
+      <div class="er-brand">
+        <div class="er-logo" style="background: linear-gradient(135deg, #047857, #0284c7);" aria-hidden="true">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="10"/>
+            <path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20"/>
+            <path d="M2 12h20"/>
+          </svg>
+        </div>
+        <div>
+          <h1 data-i18n="headerTitle"></h1>
+          <p data-i18n="headerSub"></p>
+        </div>
+      </div>
+
+      <div class="er-hud">
+        <div id="hudTimer" class="er-chip font-mono hidden">⏱ <span id="timerDisplay">00:00</span></div>
+        <div id="hudProgress" class="er-chip hidden">🌍 <span id="locksCount">0 / 5</span></div>
+        <div class="lang-switch" role="group" aria-label="Language">
+          <button id="langBtnAr" type="button" onclick="setLang('ar')" class="lang-btn">العربية</button>
+          <button id="langBtnHe" type="button" onclick="setLang('he')" class="lang-btn">עברית</button>
+        </div>
+        <button id="soundToggle" type="button" class="er-btn-ghost"></button>
+        <a id="hubBackLink" href="index.html" data-i18n="backHub" class="er-btn-ghost"></a>
+      </div>
+    </div>
+
+    <div id="stepperBar" class="er-stepper hidden">
+      <div class="er-stepper-inner">
+        <button data-step="0" class="step-pill"></button>
+        <button data-step="1" class="step-pill"></button>
+        <button data-step="2" class="step-pill"></button>
+        <button data-step="3" class="step-pill"></button>
+        <button data-step="4" class="step-pill"></button>
+      </div>
+    </div>
+  </header>
+
+  <main class="er-main">
+
+    <!-- INTRO SCREEN -->
+    <section id="introScreen" class="er-card anim-pop">
+      <div class="er-grid-12">
+        <div class="col-7 stack-md">
+          <div><span data-i18n="introBadge" class="er-badge"></span></div>
+          <h2 data-i18n="introHeading" style="font-size: 1.7rem; font-weight: 900; line-height: 1.35;"></h2>
+          <p data-i18n-html="introDesc" class="text-sm text-muted"></p>
+          <div class="er-grid-4">
+            <div class="er-subcard">
+              <div data-i18n="stemS" style="font-weight: 800; color: var(--success); font-size: 0.85rem;"></div>
+              <div data-i18n="stemSDesc" class="text-xs text-muted"></div>
+            </div>
+            <div class="er-subcard">
+              <div data-i18n="stemT" style="font-weight: 800; color: var(--success); font-size: 0.85rem;"></div>
+              <div data-i18n="stemTDesc" class="text-xs text-muted"></div>
+            </div>
+            <div class="er-subcard">
+              <div data-i18n="stemE" style="font-weight: 800; color: var(--success); font-size: 0.85rem;"></div>
+              <div data-i18n="stemEDesc" class="text-xs text-muted"></div>
+            </div>
+            <div class="er-subcard">
+              <div data-i18n="stemM" style="font-weight: 800; color: var(--success); font-size: 0.85rem;"></div>
+              <div data-i18n="stemMDesc" class="text-xs text-muted"></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="col-5">
+          <div class="er-subcard" style="text-align: center;">
+            <svg viewBox="0 0 260 220" style="width: 100%; max-width: 260px; height: auto;" role="img" aria-label="Climate Station">
+              <rect x="20" y="18" width="220" height="184" rx="22" fill="var(--card)" stroke="var(--border)" stroke-width="3"/>
+              <circle cx="130" cy="100" r="56" fill="none" stroke="var(--accent)" stroke-width="4" stroke-dasharray="8 6"/>
+              <circle cx="130" cy="100" r="42" fill="var(--primary-light)"/>
+              <path d="M108 78 Q122 72 135 84 Q142 96 126 108 Q112 114 104 98 Z" fill="var(--success)"/>
+              <path d="M142 98 Q158 92 164 112 Q154 128 140 122 Q134 110 142 98 Z" fill="var(--success)"/>
+              <rect x="52" y="164" width="156" height="24" rx="8" fill="var(--warning-bg)" stroke="var(--warning)" stroke-width="1.5"/>
+              <text id="svgIntroAlert" x="130" y="180" text-anchor="middle" fill="var(--warning)" font-size="12" font-weight="bold"></text>
+            </svg>
+          </div>
+        </div>
+      </div>
+
+      <form id="startForm" class="er-grid-12 mt-4" style="padding-top: 20px; border-top: 1px solid var(--border); align-items: end;">
+        <div class="col-5">
+          <label for="playerName" data-i18n="labelName" class="er-label"></label>
+          <input id="playerName" type="text" required class="er-input" />
+        </div>
+        <div class="col-4">
+          <label for="playerGrade" data-i18n="labelGrade" class="er-label"></label>
+          <select id="playerGrade" class="er-select"></select>
+        </div>
+        <div class="col-3">
+          <button type="submit" data-i18n="startBtn" class="er-btn-primary er-btn-success" style="width: 100%;"></button>
+        </div>
+      </form>
+    </section>
+
+    <!-- GAMEPLAY SCREEN -->
+    <section id="gameScreen" class="hidden stack-md">
+      <div class="er-card code-strip">
+        <div style="font-weight: 800; font-size: 0.92rem;">
+          <span data-i18n="notebookTitle"></span>
+          <span id="playerBadge" class="text-xs text-muted" style="font-weight: 500;"></span>
+        </div>
+        <div class="code-slots">
+          <div id="codeSlot-0" class="code-slot">?</div>
+          <div id="codeSlot-1" class="code-slot">?</div>
+          <div id="codeSlot-2" class="code-slot">?</div>
+          <div id="codeSlot-3" class="code-slot">?</div>
+          <div id="codeSlot-4" class="code-slot">?</div>
+        </div>
+      </div>
+
+      <!-- STATION 1 -->
+      <article id="station-0" class="station-panel er-card stack-md anim-pop">
+        <div class="flex-between" style="border-bottom: 1px solid var(--border); padding-bottom: 14px;">
+          <div>
+            <div data-i18n="s1Tag" class="text-xs" style="color: var(--success); font-weight: 800;"></div>
+            <h2 data-i18n="s1Title" style="font-size: 1.25rem; font-weight: 900; margin-top: 4px;"></h2>
+            <p data-i18n-html="s1Desc" class="text-sm text-muted mt-1"></p>
+          </div>
+          <button type="button" onclick="showHint(0)" data-i18n="hintBtn" class="er-btn-ghost"></button>
+        </div>
+        <div id="hint-0" class="er-hint hidden"></div>
+
+        <div class="er-grid-12">
+          <div class="col-6 er-subcard">
+            <svg viewBox="0 0 340 220" style="width: 100%; height: auto;" role="img" aria-label="Greenhouse Simulator">
+              <circle cx="48" cy="40" r="20" fill="var(--accent)"/>
+              <path d="M 70 52 L 155 155" stroke="var(--accent)" stroke-width="2.5" class="anim-flow"/>
+              <path d="M 80 42 L 190 150" stroke="var(--accent)" stroke-width="2.5" class="anim-flow"/>
+              <path id="ghgBand" d="M 15 110 Q 170 65 325 110" fill="none" stroke="var(--error)" stroke-width="14" opacity="0.55" stroke-linecap="round"/>
+              <text id="svgGhgLayer" x="242" y="70" text-anchor="middle" fill="var(--muted-foreground)" font-size="12" font-weight="bold"></text>
+              <path id="trappedHeat" d="M 190 150 L 235 102 L 265 152" fill="none" stroke="var(--error)" stroke-width="3" class="anim-flow"/>
+              <path id="escapedHeat" d="M 160 152 L 210 38" fill="none" stroke="var(--success)" stroke-width="2.5" opacity="0.3" class="anim-flow"/>
+              <path d="M 10 175 Q 170 135 330 175 L 330 212 L 10 212 Z" fill="rgba(59,130,246,0.2)"/>
+              <path d="M 10 175 Q 170 135 330 175" fill="none" stroke="var(--success)" stroke-width="5"/>
+              <rect x="96" y="168" width="148" height="36" rx="10" fill="var(--card)" stroke="var(--border)" stroke-width="2"/>
+              <text id="ghTempSvg" x="170" y="191" text-anchor="middle" fill="var(--error)" font-size="15" font-weight="bold"></text>
+            </svg>
+          </div>
+          <div class="col-6 stack-sm">
+            <div class="er-subcard">
+              <div class="flex-between text-xs mb-2">
+                <label for="slFossil" data-i18n="s1Ctrl1" style="font-weight: 800;"></label>
+                <span id="valFossil" style="font-weight: 800;"></span>
+              </div>
+              <input id="slFossil" type="range" min="1" max="3" value="3" style="width: 100%; accent-color: var(--primary); cursor: pointer;" />
+            </div>
+            <div class="er-subcard">
+              <div class="flex-between text-xs mb-2">
+                <label for="slForest" data-i18n="s1Ctrl2" style="font-weight: 800;"></label>
+                <span id="valForest" style="font-weight: 800;"></span>
+              </div>
+              <input id="slForest" type="range" min="1" max="3" value="1" style="width: 100%; accent-color: var(--success); cursor: pointer;" />
+            </div>
+            <div class="er-subcard">
+              <div class="flex-between text-xs mb-2">
+                <label for="slTransit" data-i18n="s1Ctrl3" style="font-weight: 800;"></label>
+                <span id="valTransit" style="font-weight: 800;"></span>
+              </div>
+              <input id="slTransit" type="range" min="1" max="3" value="1" style="width: 100%; accent-color: var(--primary); cursor: pointer;" />
+            </div>
+            <div class="er-subcard stack-sm">
+              <div data-i18n="s1Ctrl4" class="text-xs" style="font-weight: 800;"></div>
+              <div class="er-grid-3">
+                <button type="button" data-gas="o2" data-i18n="gasO2" class="gas-btn er-option-btn text-xs" style="text-align: center; padding: 9px;"></button>
+                <button type="button" data-gas="co2" data-i18n="gasCO2" class="gas-btn er-option-btn text-xs" style="text-align: center; padding: 9px;"></button>
+                <button type="button" data-gas="he" data-i18n="gasHe" class="gas-btn er-option-btn text-xs" style="text-align: center; padding: 9px;"></button>
+              </div>
+            </div>
+            <button id="checkStation1Btn" type="button" data-i18n="s1CheckBtn" class="er-btn-primary er-btn-success" style="width: 100%;"></button>
+          </div>
+        </div>
+        <div id="feedback-0" class="hidden"></div>
+      </article>
+
+      <!-- STATION 2 -->
+      <article id="station-1" class="station-panel er-card stack-md anim-pop hidden">
+        <div class="flex-between" style="border-bottom: 1px solid var(--border); padding-bottom: 14px;">
+          <div>
+            <div data-i18n="s2Tag" class="text-xs" style="color: var(--success); font-weight: 800;"></div>
+            <h2 data-i18n="s2Title" style="font-size: 1.25rem; font-weight: 900; margin-top: 4px;"></h2>
+            <p data-i18n-html="s2Desc" class="text-sm text-muted mt-1"></p>
+          </div>
+          <button type="button" onclick="showHint(1)" data-i18n="hintBtn" class="er-btn-ghost"></button>
+        </div>
+        <div id="hint-1" class="er-hint hidden"></div>
+
+        <div class="er-grid-12">
+          <div class="col-6 er-subcard stack-sm">
+            <svg viewBox="0 0 340 165" style="width: 100%; height: auto;" role="img" aria-label="Green School">
+              <circle cx="48" cy="34" r="16" fill="var(--accent)"/>
+              <rect x="40" y="92" width="150" height="58" rx="6" fill="var(--card)" stroke="var(--border)" stroke-width="2.5"/>
+              <text id="svgSchoolName" x="115" y="124" text-anchor="middle" fill="var(--foreground)" font-size="13" font-weight="bold"></text>
+              <g id="svgSolarGroup" opacity="0.2">
+                <polygon points="52,92 178,92 168,74 62,74" fill="var(--primary)" stroke="#fff" stroke-width="1.5"/>
+                <line x1="90" y1="74" x2="88" y2="92" stroke="#fff" stroke-width="1.5"/>
+                <line x1="120" y1="74" x2="120" y2="92" stroke="#fff" stroke-width="1.5"/>
+                <line x1="150" y1="74" x2="152" y2="92" stroke="#fff" stroke-width="1.5"/>
+              </g>
+              <line x1="265" y1="86" x2="265" y2="150" stroke="var(--muted-foreground)" stroke-width="4"/>
+              <g id="svgTurbineBlades" opacity="0.25">
+                <circle cx="265" cy="86" r="5" fill="var(--primary)"/>
+                <path d="M 265 86 L 265 46 L 272 52 Z" fill="var(--primary)"/>
+                <path d="M 265 86 L 300 106 L 292 112 Z" fill="var(--primary)"/>
+                <path d="M 265 86 L 230 106 L 234 96 Z" fill="var(--primary)"/>
+              </g>
+              <g id="svgSmoke" opacity="0">
+                <circle cx="215" cy="60" r="14" fill="var(--error)" opacity="0.5"/>
+                <circle cx="232" cy="48" r="16" fill="var(--error)" opacity="0.45"/>
+                <text id="svgSmokeLbl" x="224" y="30" text-anchor="middle" fill="var(--error)" font-size="12" font-weight="bold"></text>
+              </g>
+              <line x1="18" y1="150" x2="322" y2="150" stroke="var(--success)" stroke-width="4" stroke-linecap="round"/>
+            </svg>
+            <div class="er-grid-3" style="text-align: center;">
+              <div class="er-card" style="padding: 10px;"><div data-i18n="mPowerLbl" class="text-xs text-muted"></div><div id="gridPower" class="font-mono" style="font-weight: 900;">0 kW</div></div>
+              <div class="er-card" style="padding: 10px;"><div data-i18n="mBudgetLbl" class="text-xs text-muted"></div><div id="gridBudget" class="font-mono" style="font-weight: 900;">0 / 10</div></div>
+              <div class="er-card" style="padding: 10px;"><div data-i18n="mPollLbl" class="text-xs text-muted"></div><div id="gridPollution" class="font-mono" style="font-weight: 900; color: var(--success);">0 CO₂</div></div>
+            </div>
+          </div>
+
+          <div class="col-6 stack-sm">
+            <div class="er-subcard flex-between">
+              <div><div data-i18n="uSolar" style="font-weight: 800;"></div><div data-i18n="uSolarSub" class="text-xs text-muted"></div></div>
+              <div style="display: flex; align-items: center; gap: 8px;">
+                <button type="button" onclick="adjustUnit('solar', -1)" class="er-btn-ghost" style="padding: 4px 12px;">−</button>
+                <span id="cntSolar" class="font-mono" style="min-width: 24px; text-align: center; font-weight: 800;">0</span>
+                <button type="button" onclick="adjustUnit('solar', 1)" class="er-btn-primary" style="padding: 4px 12px;">+</button>
+              </div>
+            </div>
+            <div class="er-subcard flex-between">
+              <div><div data-i18n="uWind" style="font-weight: 800;"></div><div data-i18n="uWindSub" class="text-xs text-muted"></div></div>
+              <div style="display: flex; align-items: center; gap: 8px;">
+                <button type="button" onclick="adjustUnit('wind', -1)" class="er-btn-ghost" style="padding: 4px 12px;">−</button>
+                <span id="cntWind" class="font-mono" style="min-width: 24px; text-align: center; font-weight: 800;">0</span>
+                <button type="button" onclick="adjustUnit('wind', 1)" class="er-btn-primary" style="padding: 4px 12px;">+</button>
+              </div>
+            </div>
+            <div class="er-subcard flex-between">
+              <div><div data-i18n="uCoal" style="font-weight: 800;"></div><div data-i18n-html="uCoalSub" class="text-xs text-muted"></div></div>
+              <div style="display: flex; align-items: center; gap: 8px;">
+                <button type="button" onclick="adjustUnit('coal', -1)" class="er-btn-ghost" style="padding: 4px 12px;">−</button>
+                <span id="cntCoal" class="font-mono" style="min-width: 24px; text-align: center; font-weight: 800;">0</span>
+                <button type="button" onclick="adjustUnit('coal', 1)" class="er-btn-ghost" style="padding: 4px 12px;">+</button>
+              </div>
+            </div>
+            <button id="checkGridBtn" type="button" data-i18n="s2CheckBtn" class="er-btn-primary er-btn-success" style="width: 100%;"></button>
+          </div>
+        </div>
+        <div id="feedback-1" class="hidden"></div>
+      </article>
+
+      <!-- STATION 3 -->
+      <article id="station-2" class="station-panel er-card stack-md anim-pop hidden">
+        <div class="flex-between" style="border-bottom: 1px solid var(--border); padding-bottom: 14px;">
+          <div>
+            <div data-i18n="s3Tag" class="text-xs" style="color: var(--success); font-weight: 800;"></div>
+            <h2 data-i18n="s3Title" style="font-size: 1.25rem; font-weight: 900; margin-top: 4px;"></h2>
+            <p data-i18n-html="s3Desc" class="text-sm text-muted mt-1"></p>
+          </div>
+          <button type="button" onclick="showHint(2)" data-i18n="hintBtn" class="er-btn-ghost"></button>
+        </div>
+        <div id="hint-2" class="er-hint hidden"></div>
+
+        <div class="er-subcard stack-sm">
+          <div class="flex-between text-xs">
+            <strong data-i18n="chartTitle"></strong>
+            <span id="chartInspector" class="er-chip"></span>
+          </div>
+          <div style="overflow-x: auto;">
+            <svg viewBox="0 0 540 205" style="width: 100%; min-width: 320px; height: auto;" role="img" aria-label="Temperature Bar Chart">
+              <line x1="48" y1="30" x2="515" y2="30" stroke="var(--border)" stroke-dasharray="4 4"/>
+              <line x1="48" y1="70" x2="515" y2="70" stroke="var(--border)" stroke-dasharray="4 4"/>
+              <line x1="48" y1="110" x2="515" y2="110" stroke="var(--border)" stroke-dasharray="4 4"/>
+              <line x1="48" y1="150" x2="515" y2="150" stroke="var(--border)" stroke-dasharray="4 4"/>
+              <text x="40" y="34" text-anchor="end" fill="var(--muted-foreground)" font-size="12">33.5°</text>
+              <text x="40" y="74" text-anchor="end" fill="var(--muted-foreground)" font-size="12">32.0°</text>
+              <text x="40" y="114" text-anchor="end" fill="var(--muted-foreground)" font-size="12">30.5°</text>
+              <text x="40" y="154" text-anchor="end" fill="var(--muted-foreground)" font-size="12">29.0°</text>
+              <line x1="48" y1="168" x2="515" y2="168" stroke="var(--muted-foreground)" stroke-width="2"/>
+              <g class="chart-bar" style="cursor: pointer;" data-idx="0"><rect x="75" y="123" width="58" height="45" rx="6" fill="var(--primary)"/><text x="104" y="116" text-anchor="middle" fill="var(--foreground)" font-size="12" font-weight="bold">30.0°C</text><text x="104" y="188" text-anchor="middle" fill="var(--muted-foreground)" font-size="12" font-weight="bold">1980</text></g>
+              <g class="chart-bar" style="cursor: pointer;" data-idx="1"><rect x="165" y="112" width="58" height="56" rx="6" fill="var(--primary)"/><text x="194" y="105" text-anchor="middle" fill="var(--foreground)" font-size="12" font-weight="bold">30.4°C</text><text x="194" y="188" text-anchor="middle" fill="var(--muted-foreground)" font-size="12" font-weight="bold">1990</text></g>
+              <g class="chart-bar" style="cursor: pointer;" data-idx="2"><rect x="255" y="99" width="58" height="69" rx="6" fill="var(--accent)"/><text x="284" y="92" text-anchor="middle" fill="var(--foreground)" font-size="12" font-weight="bold">30.9°C</text><text x="284" y="188" text-anchor="middle" fill="var(--muted-foreground)" font-size="12" font-weight="bold">2000</text></g>
+              <g class="chart-bar" style="cursor: pointer;" data-idx="3"><rect x="345" y="80" width="58" height="88" rx="6" fill="var(--warning)"/><text x="374" y="73" text-anchor="middle" fill="var(--foreground)" font-size="12" font-weight="bold">31.6°C</text><text x="374" y="188" text-anchor="middle" fill="var(--muted-foreground)" font-size="12" font-weight="bold">2010</text></g>
+              <g class="chart-bar" style="cursor: pointer;" data-idx="4"><rect x="435" y="43" width="58" height="125" rx="6" fill="var(--error)"/><text x="464" y="36" text-anchor="middle" fill="var(--error)" font-size="12" font-weight="bold">33.0°C</text><text x="464" y="188" text-anchor="middle" fill="var(--muted-foreground)" font-size="12" font-weight="bold">2020</text></g>
+            </svg>
+          </div>
+        </div>
+
+        <div class="er-grid-2">
+          <div class="er-subcard">
+            <label for="mathTotalRise" data-i18n="s3Q1" class="er-label"></label>
+            <input id="mathTotalRise" type="number" step="0.5" class="er-input font-mono" />
+          </div>
+          <div class="er-subcard">
+            <label for="mathSteepDecade" data-i18n-html="s3Q2" class="er-label"></label>
+            <select id="mathSteepDecade" class="er-select"></select>
+          </div>
+        </div>
+        <div><button id="checkChartBtn" type="button" data-i18n="s3CheckBtn" class="er-btn-primary er-btn-success"></button></div>
+        <div id="feedback-2" class="hidden"></div>
+      </article>
+
+      <!-- STATION 4 -->
+      <article id="station-3" class="station-panel er-card stack-md anim-pop hidden">
+        <div class="flex-between" style="border-bottom: 1px solid var(--border); padding-bottom: 14px;">
+          <div>
+            <div data-i18n="s4Tag" class="text-xs" style="color: var(--success); font-weight: 800;"></div>
+            <h2 data-i18n="s4Title" style="font-size: 1.25rem; font-weight: 900; margin-top: 4px;"></h2>
+            <p data-i18n-html="s4Desc" class="text-sm text-muted mt-1"></p>
+          </div>
+          <button type="button" onclick="showHint(3)" data-i18n="hintBtn" class="er-btn-ghost"></button>
+        </div>
+        <div id="hint-3" class="er-hint hidden"></div>
+        <div class="er-subcard stack-sm">
+          <div class="flex-between text-xs" style="font-weight: 800;">
+            <span data-i18n="s4MeterLbl"></span>
+            <span id="earthHealthPct" class="font-mono" style="color: var(--primary);">0% (0 / 6)</span>
+          </div>
+          <div class="er-bar-track"><div id="earthHealthBar" class="er-bar-fill" style="width: 0%; background: var(--success);"></div></div>
+        </div>
+        <div id="footprintCards" class="er-grid-2"></div>
+        <div id="feedback-3" class="hidden"></div>
+      </article>
+
+      <!-- STATION 5 -->
+      <article id="station-4" class="station-panel er-card stack-md anim-pop hidden">
+        <div class="flex-between" style="border-bottom: 1px solid var(--border); padding-bottom: 14px;">
+          <div>
+            <div data-i18n="s5Tag" class="text-xs" style="color: var(--success); font-weight: 800;"></div>
+            <h2 data-i18n="s5Title" style="font-size: 1.25rem; font-weight: 900; margin-top: 4px;"></h2>
+            <p data-i18n-html="s5Desc" class="text-sm text-muted mt-1"></p>
+          </div>
+          <button type="button" onclick="showHint(4)" data-i18n="hintBtn" class="er-btn-ghost"></button>
+        </div>
+        <div id="hint-4" class="er-hint hidden"></div>
+
+        <div class="er-subcard stack-sm">
+          <div data-i18n="s5RiddleTitle" style="font-weight: 800;"></div>
+          <p data-i18n-html="s5RiddleDesc" class="text-sm text-muted"></p>
+          <div class="er-grid-3">
+            <button type="button" data-proc="evap" data-i18n="optEvap" class="proc-btn er-option-btn" style="text-align: center;"></button>
+            <button type="button" data-proc="photo" data-i18n="optPhoto" class="proc-btn er-option-btn" style="text-align: center;"></button>
+            <button type="button" data-proc="melt" data-i18n="optMelt" class="proc-btn er-option-btn" style="text-align: center;"></button>
+          </div>
+          <div id="procFeedback" class="hidden"></div>
+        </div>
+
+        <div class="er-subcard keypad-box">
+          <div style="text-align: center; margin-bottom: 12px;">
+            <div data-i18n="keypadTitle" style="font-weight: 900;"></div>
+            <div data-i18n="keypadSub" class="text-xs text-muted"></div>
+          </div>
+          <div id="keypadDisplay" class="keypad-display">_____</div>
+          <div class="keypad-grid">
+            <button type="button" onclick="pressKey('1')" class="keypad-btn">1</button>
+            <button type="button" onclick="pressKey('2')" class="keypad-btn">2</button>
+            <button type="button" onclick="pressKey('3')" class="keypad-btn">3</button>
+            <button type="button" onclick="pressKey('4')" class="keypad-btn">4</button>
+            <button type="button" onclick="pressKey('5')" class="keypad-btn">5</button>
+            <button type="button" onclick="pressKey('6')" class="keypad-btn">6</button>
+            <button type="button" onclick="pressKey('7')" class="keypad-btn">7</button>
+            <button type="button" onclick="pressKey('8')" class="keypad-btn">8</button>
+            <button type="button" onclick="pressKey('9')" class="keypad-btn">9</button>
+            <button type="button" onclick="clearKeypad()" data-i18n="keyClear" class="keypad-btn clear"></button>
+            <button type="button" onclick="pressKey('0')" class="keypad-btn">0</button>
+            <button type="button" onclick="submitVaultCode()" data-i18n="keyUnlock" class="keypad-btn submit" style="background: var(--success); border-color: var(--success);"></button>
+          </div>
+          <div id="feedback-4" class="hidden mt-2"></div>
+        </div>
+      </article>
+
+      <div class="flex-between no-print">
+        <button id="prevStationBtn" type="button" data-i18n="prevBtn" class="er-btn-ghost"></button>
+        <button id="nextStationBtn" type="button" data-i18n="nextBtn" class="er-btn-primary er-btn-success"></button>
+      </div>
+    </section>
+
+    <!-- VICTORY SCREEN -->
+    <section id="victoryScreen" class="hidden anim-pop">
+      <div id="certCard" class="er-card stack-md" style="text-align: center; border: 2px solid var(--success); padding: 36px 24px;">
+        <div style="font-size: 3rem;">🌍</div>
+        <div>
+          <div data-i18n="certOrg" class="text-xs" style="color: var(--success); font-weight: 800;"></div>
+          <h2 data-i18n="certTitle" style="font-size: 1.8rem; font-weight: 900; margin-top: 6px;"></h2>
+          <p data-i18n="certSub" class="text-sm text-muted"></p>
+        </div>
+        <div class="er-subcard" style="max-width: 480px; width: 100%; margin: 0 auto;">
+          <div data-i18n="certAwarded" class="text-xs text-muted"></div>
+          <div id="certName" style="font-size: 1.45rem; font-weight: 900; color: var(--success); margin: 4px 0;"></div>
+          <div id="certGrade" class="text-xs text-muted" style="font-weight: 700;"></div>
+        </div>
+        <div class="er-grid-3" style="max-width: 480px; width: 100%; margin: 0 auto;">
+          <div class="er-subcard"><div data-i18n="certTimeLbl" class="text-xs text-muted"></div><div id="certTime" class="font-mono" style="font-size: 1.1rem; font-weight: 900;">00:00</div></div>
+          <div class="er-subcard"><div data-i18n="certHintsLbl" class="text-xs text-muted"></div><div id="certHints" class="font-mono" style="font-size: 1.1rem; font-weight: 900;">0</div></div>
+          <div class="er-subcard"><div data-i18n="certRatingLbl" class="text-xs text-muted"></div><div id="certStars" style="font-size: 1.1rem; font-weight: 900;">⭐⭐⭐</div></div>
+        </div>
+        <p data-i18n="certSummary" class="text-xs text-muted" style="max-width: 580px; margin: 0 auto;"></p>
+        <div class="no-print" style="display: flex; flex-wrap: wrap; justify-content: center; gap: 10px;">
+          <button type="button" onclick="window.print()" data-i18n="printBtn" class="er-btn-primary er-btn-success"></button>
+          <a id="otherRoomLink" href="biomimicry.html" data-i18n="otherRoomBtn" class="er-btn-primary"></a>
+          <button type="button" onclick="window.location.reload()" data-i18n="replayBtn" class="er-btn-ghost"></button>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <script>
+    const MASTER_CODE = ['3', '8', '5', '1', '6'];
+    const I18N = {
+      ar: {
+        pageTitle: 'مهمة إنقاذ الكوكب — التغيّرات المناخية | مدرسة مشيرفة',
+        headerTitle: 'مهمة إنقاذ الكوكب — التغيّرات المناخية',
+        headerSub: 'مدرسة مشيرفة الابتدائية • مسار STEM (إسرائيل ريئاليت)',
+        soundOn: '🔊 صوت', soundOff: '🔇 صامت', backHub: '← بوابة الغرف',
+        introBadge: 'غرفة الهروب #2 • التغيّرات المناخية والاستدامة',
+        introHeading: 'إنذار مناخي عاجل! هل تنجحون في إعادة التوازن الحراري لكوكب الأرض؟',
+        introDesc: 'تلقّت <strong>محطة رصد المناخ</strong> في مدرسة مشيرفة إشارة طوارئ: الغازات الدفيئة ترتفع وحرارة الكوكب تتجه للخطر! بصفتكم فريق <strong>حماة المناخ</strong>، اجتازوا <strong>5 محطات STEM تفاعلية</strong> وجمعوا <strong>رمز تفعيل درع المناخ</strong> المكوّن من 5 أرقام.',
+        svgIntroAlert: 'حالة الكوكب: +2.8°C ⚠️',
+        stemS: 'S — علوم الأرض', stemSDesc: 'الاحتباس الحراري',
+        stemT: 'T — طاقة نظيفة', stemTDesc: 'شمس ورياح',
+        stemE: 'E — تصميم بيئي', stemEDesc: 'شبكة خضراء',
+        stemM: 'M — تحليل بيانات', stemMDesc: 'رسوم الحرارة',
+        labelName: 'اسم الطالب / اسم المجموعة', namePlaceholder: 'مثال: فريق حماة المناخ — سارة وعمر', defaultTeam: 'فريق حماة المناخ',
+        labelGrade: 'الصف', grades: ['الصف الثالث', 'الصف الرابع', 'الصف الخامس', 'الصف السادس', 'مجموعة مشتركة'],
+        startBtn: 'ابدأ مهمة الإنقاذ ←', notebookTitle: '🛡️ مفكرة رمز درع المناخ:',
+        hintBtn: '💡 تلميح', prevBtn: '→ المحطة السابقة', nextBtn: 'المحطة التالية ←',
+        stations: ['1. الاحتباس الحراري', '2. الطاقة النظيفة', '3. بيانات المناخ', '4. البصمة الكربونية', '5. درع المناخ'],
+        hints: [
+          '💡 تلميح 1: اخفض الوقود الأحفوري لأدنى مستوى، وارفع الغابات والنقل المستدام لأعلى مستوى، ثم اختر "ثاني أكسيد الكربون CO₂".',
+          '💡 تلميح 2: لا تستخدم مولّد الوقود الأحفوري! جرّب 4 ألواح شمسية (100 kW، التكلفة 8) أو 3 ألواح + 1 توربين رياح (105 kW، التكلفة 9).',
+          '💡 تلميح 3: 33.0 − 30.0 = 3 درجات. وأكبر قفزة ارتفاع كانت في الفترة الأخيرة 2010–2020 (+1.4°C).',
+          '💡 تلميح 4: المشي وإعادة التدوير وزراعة الأشجار تُخفّض البصمة الكربونية؛ أما هدر الكهرباء والبلاستيك والشحن الجوي البعيد فترفعها.',
+          '💡 تلميح 5: العملية هي "التمثيل الضوئي"! ثم أدخل الأرقام الخمسة من مفكرة درع المناخ بالترتيب.'
+        ],
+        s1Tag: 'المحطة 1 من 5 • علوم الأرض والمناخ', s1Title: '🌡️ مختبر الاحتباس الحراري',
+        s1Desc: 'اضبط عوامل المناخ لخفض احترار الكوكب تحت <strong>+1.5°C</strong>، ثم حدّد الغاز الدفيء الرئيسي الناتج عن الوقود الأحفوري.',
+        svgGhgLayer: 'طبقة الغازات الدفيئة', svgTempSafe: (w) => `+${w}°C (آمن ✅)`, svgTempRisk: (w) => `+${w}°C (خطر ⚠️)`,
+        s1Ctrl1: '1. حرق الوقود الأحفوري:', s1Ctrl2: '2. مساحة الغابات والأشجار:', s1Ctrl3: '3. النقل المستدام:', s1Ctrl4: '4. الغاز الدفيء الرئيسي الناتج عن الوقود الأحفوري:',
+        fossilLvls: { 1: 'منخفض ✅', 2: 'متوسط', 3: 'مرتفع جدًا ⚠️' },
+        forestLvls: { 1: 'قليلة ⚠️', 2: 'متوسطة', 3: 'كثيفة وخضراء ✅' },
+        transitLvls: { 1: 'قليل ⚠️', 2: 'متوسط', 3: 'واسع ومستدام ✅' },
+        gasO2: 'الأكسجين O₂', gasCO2: 'ثاني أكسيد الكربون CO₂', gasHe: 'الهيليوم He',
+        s1CheckBtn: '✅ فحص استقرار الغلاف الجوي',
+        s1ErrTemp: (w) => `ما زال الاحترار +${w}°C أعلى من الحد الآمن (+1.5°C)! خفّض الوقود الأحفوري وزِد الغابات والنقل المستدام.`,
+        s1ErrGas: 'أحسنت في موازنة الحرارة! لكن اختر الغاز الدفيء الصحيح في الخطوة 4.',
+        s1Win: (w) => `استقرّ المناخ عند +${w}°C وحدّدتم غاز CO₂ بدقة`,
+        s2Tag: 'المحطة 2 من 5 • هندسة وتكنولوجيا الطاقة', s2Title: '⚡ تصميم شبكة الطاقة النظيفة لمدرسة مشيرفة',
+        s2Desc: 'ولّد <strong>100 kW على الأقل</strong> ضمن ميزانية <strong>10 وحدات</strong> وبـ <strong>صفر تلوث كربوني (0 CO₂)</strong>.',
+        svgSchoolName: 'مدرسة مشيرفة', svgSmokeLbl: 'CO₂ ملوّث!',
+        mPowerLbl: 'الطاقة (100+)', mBudgetLbl: 'الميزانية (≤10)', mPollLbl: 'التلوث (0)',
+        uSolar: '☀️ ألواح شمسية', uSolarSub: '25 kW | التكلفة: 2 | التلوث: 0',
+        uWind: '🌬️ توربينات رياح', uWindSub: '30 kW | التكلفة: 3 | التلوث: 0',
+        uCoal: '🏭 مولّد وقود أحفوري', uCoalSub: '50 kW | التكلفة: 1 | التلوث: <strong style="color:var(--error);">+40 ⚠️</strong>',
+        s2CheckBtn: '⚡ تشغيل شبكة الكهرباء النظيفة',
+        s2ErrCoal: (c) => `المولّد الأحفوري يُنتج ${c} وحدة تلوث CO₂! أزله واعتمد على الطاقة المتجددة فقط.`,
+        s2ErrBudget: (b) => `تجاوزت الميزانية المسموحة (${b} من 10)!`,
+        s2ErrPower: (p) => `الطاقة الحالية ${p} kW فقط — نحتاج 100 kW على الأقل!`,
+        s2Win: (p, b) => `نجحتم في تشغيل مدرسة مشيرفة بـ ${p} kW من الطاقة النظيفة 100% ضمن الميزانية (${b}/10)`,
+        s3Tag: 'المحطة 3 من 5 • رياضيات وتحليل بيانات علمية', s3Title: '📊 فكّ شيفرة بيانات الحرارة عبر 40 عامًا',
+        s3Desc: 'اضغط على أعمدة الرسم البياني لفحص متوسط حرارة الصيف (1980–2020) وأجب عن سؤالَي تحليل البيانات.',
+        chartTitle: 'متوسط درجة حرارة الصيف (°C):', chartPrompt: 'اضغط على أي عمود لعرض تفاصيله',
+        chartBars: [
+          'عام 1980: متوسط الحرارة 30.0°C (نقطة البداية)',
+          'عام 1990: متوسط الحرارة 30.4°C (+0.4°C عن العقد السابق)',
+          'عام 2000: متوسط الحرارة 30.9°C (+0.5°C عن العقد السابق)',
+          'عام 2010: متوسط الحرارة 31.6°C (+0.7°C عن العقد السابق)',
+          'عام 2020: متوسط الحرارة 33.0°C (+1.4°C — القفزة الأكبر!)'
+        ],
+        s3Q1: '1. كم درجة مئوية ارتفعت الحرارة بين 1980 (30.0°C) و2020 (33.0°C)؟', s3Q1Ph: 'أدخل الرقم',
+        s3Q2: '2. في أي فترة سجّلت الحرارة أكبر قفزة ارتفاع؟',
+        decades: [
+          { val: '', label: '-- اختر الفترة الزمنية --' },
+          { val: '1980-1990', label: '1980 – 1990 (+0.4°C)' },
+          { val: '1990-2000', label: '1990 – 2000 (+0.5°C)' },
+          { val: '2000-2010', label: '2000 – 2010 (+0.7°C)' },
+          { val: '2010-2020', label: '2010 – 2020 (+1.4°C)' }
+        ],
+        s3CheckBtn: '🧮 تحقق من تحليل البيانات',
+        s3ErrRise: 'راجع العملية الحسابية الأولى: 33.0 − 30.0 يساوي كم درجة؟',
+        s3ErrDecade: 'الحساب الأول صحيح (+3°C)! لكن تحقق من الفترة الزمنية التي سجّلت أكبر قفزة.',
+        s3Win: 'تحليل بيانات ممتاز! ارتفعت الحرارة 3 درجات خلال 40 عامًا',
+        s4Tag: 'المحطة 4 من 5 • بيئة ومواطنة مستدامة', s4Title: '♻️ فرز البصمة الكربونية في حياتنا اليومية',
+        s4Desc: 'صنّف السلوكيات الستة: هل <strong>تُخفّض البصمة الكربونية 🌱</strong> أم <strong>ترفعها 🏭</strong>؟',
+        s4MeterLbl: '🌍 مؤشر صحة البيئة المدرسية:', btnReduce: '🌱 يُخفّض البصمة', btnRaise: '🏭 يرفع البصمة', s4CorrectPrefix: '✅ أحسنت!',
+        footprint: [
+          { id: 'bike', icon: '🚲', text: 'المشي أو ركوب الدراجة إلى المدرسة بدل السيارة', answer: 'reduce', note: 'النقل بلا وقود يقلل انبعاثات CO₂ فورًا!' },
+          { id: 'ac', icon: '❄️', text: 'ترك المكيّف والأضواء تعمل في صف فارغ طوال الاستراحة', answer: 'raise', note: 'هدر الكهرباء يزيد استهلاك محطات الطاقة.' },
+          { id: 'recycle', icon: '♻️', text: 'فرز الورق والبلاستيك وتحويل بقايا الطعام لسماد عضوي', answer: 'reduce', note: 'إعادة التدوير والكومبوست تقلّل نفايات المطامر وغاز الميثان.' },
+          { id: 'plastic', icon: '🧴', text: 'شراء قارورة ماء بلاستيكية جديدة ذات استعمال واحد كل يوم', answer: 'raise', note: 'إنتاج البلاستيك الأحادي يستهلك نفطًا وطاقة كبيرة.' },
+          { id: 'trees', icon: '🌳', text: 'زراعة أشجار محلية حول ساحة المدرسة لتوفير الظل', answer: 'reduce', note: 'الأشجار تمتص CO₂ وتبرّد حرارة الساحة طبيعيًا!' },
+          { id: 'flight', icon: '✈️', text: 'شحن فواكه بالطائرة من قارة بعيدة بدل الفواكه المحلية الموسمية', answer: 'raise', note: 'الشحن الجوي لمسافات طويلة يرفع البصمة الكربونية للطعام.' }
+        ],
+        s4Err: (txt) => `فكّر مجددًا في "${txt}" — هل هذا السلوك يوفّر الطاقة ويحمي البيئة أم يزيد الانبعاثات؟`,
+        s4Win: 'مذهل! وصلت صحة البيئة المدرسية إلى 100% بفضل خياراتكم المستدامة',
+        s5Tag: 'المحطة 5 من 5 • التحدي النهائي وتفعيل درع المناخ', s5Title: '🛡️ لغز الطبيعة المنقذة ولوحة التحكم النهائية',
+        s5Desc: 'حلّ السؤال الأخير لكشف الرقم الخامس، ثم أدخل الرمز السري الكامل لتفعيل درع المناخ.',
+        s5RiddleTitle: '🌱 جسر بين التغيّرات المناخية والطبيعة:',
+        s5RiddleDesc: 'تمتص الغابات والطحالب البحرية غاز <strong>ثاني أكسيد الكربون (CO₂)</strong> وتنتج الأكسجين باستخدام ضوء الشمس عبر عملية تُسمى...',
+        optEvap: '💧 التبخّر والتكثّف', optPhoto: '☀️ التمثيل الضوئي', optMelt: '🧊 الانصهار الجليدي',
+        procOk: (d) => `✅ إجابة صحيحة! التمثيل الضوئي هو أقوى نظام طبيعي لامتصاص الكربون! الرقم السري #5 هو: <strong class="font-mono" style="padding:2px 8px;border-radius:6px;background:#fff;border:1px solid var(--success);">${d}</strong>`,
+        procErr: '❌ ليست هذه العملية — فكّر في العملية التي تستخدم فيها النباتات الخضراء ضوء الشمس!',
+        keypadTitle: 'لوحة تفعيل درع المناخ العالمي', keypadSub: 'أدخل الأرقام الخمسة بالترتيب (من اليسار إلى اليمين)',
+        keyClear: 'مسح', keyUnlock: 'تفعيل 🌍',
+        errIncomplete: 'أكمل حل المحطات السابقة أولًا لتثبيت جميع أقفال درع المناخ!',
+        errCode: 'الرمز غير صحيح! راجع الأرقام الخمسة في مفكرة رمز درع المناخ بالأعلى.',
+        digitUnlocked: (msg, n, d) => `🎉 ${msg} — الرقم السري #${n} هو: <strong class="font-mono" style="padding:2px 8px;border-radius:6px;background:#fff;border:1px solid var(--success);">${d}</strong>`,
+        goNextStation: (n) => `انتقل للمحطة ${n} ←`,
+        certOrg: 'مدرسة مشيرفة الابتدائية • برنامج «إسرائيل ريئاليت»', certTitle: 'شهادة إنجاز — حامي المناخ والكوكب!',
+        certSub: 'تم تفعيل درع المناخ واستعادة التوازن الحراري للأرض بنجاح', certAwarded: 'تُمنح هذه الشهادة بفخر إلى:',
+        certTimeLbl: 'الزمن', certHintsLbl: 'التلميحات', certRatingLbl: 'التقييم',
+        certSummary: 'تعلّمتم اليوم كيف نواجه التغيّرات المناخية بالعلم والعمل: تقليل غاز CO₂، توليد طاقة نظيفة من الشمس والرياح، قراءة الرسوم البيانية المناخية، خفض البصمة الكربونية اليومية، وحماية الغابات التي تنقّي الهواء بالتمثيل الضوئي!',
+        printBtn: '🖨️ طباعة الشهادة', otherRoomBtn: '🌿 انتقل لغرفة المحاكاة الحيوية ←', replayBtn: '🔄 العب مرة أخرى'
+      },
+      he: {
+        pageTitle: 'משימת הצלת כדור הארץ — שינויי אקלים | בית ספר מושירפה',
+        headerTitle: 'משימת הצלת כדור הארץ — שינויי אקלים',
+        headerSub: 'בית הספר היסודי מושירפה • מסלול STEM (ישראל ראלית)',
+        soundOn: '🔊 צליל', soundOff: '🔇 מושתק', backHub: '← שער החדרים',
+        introBadge: 'חדר בריחה #2 • שינויי אקלים וקיימות',
+        introHeading: 'התרעת אקלים דחופה! האם תצליחו להשיב את האיזון התרמי לכדור הארץ?',
+        introDesc: 'ב<strong>תחנת ניטור האקלים</strong> של בית ספר מושירפה התקבלה אות מצוקה: גזי החממה עולים והטמפרטורה העולמית מתקרבת לסכנה! כצוות <strong>שומרי האקלים</strong>, עברו <strong>5 תחנות STEM אינטראקטיביות</strong> ואספו את <strong>קוד הפעלת מגן האקלים</strong> בן 5 ספרות.',
+        svgIntroAlert: 'מצב כדור הארץ: +2.8°C ⚠️',
+        stemS: 'S — מדעי כדור הארץ', stemSDesc: 'אפקט החממה',
+        stemT: 'T — אנרגיה נקייה', stemTDesc: 'שמש ורוח',
+        stemE: 'E — הנדסה ירוקה', stemEDesc: 'רשת חשמל נקייה',
+        stemM: 'M — ניתוח נתונים', stemMDesc: 'גרף טמפרטורות',
+        labelName: 'שם התלמיד/ה או שם הקבוצה', namePlaceholder: 'לדוגמה: צוות שומרי האקלים — תמר ואדם', defaultTeam: 'צוות שומרי האקלים',
+        labelGrade: 'כיתה', grades: ["כיתה ג'", "כיתה ד'", "כיתה ה'", "כיתה ו'", 'קבוצה מעורבת'],
+        startBtn: 'התחילו במשימת ההצלה ←', notebookTitle: '🛡️ פנקס קוד מגן האקלים:',
+        hintBtn: '💡 רמז', prevBtn: '→ תחנה קודמת', nextBtn: 'לתחנה הבאה ←',
+        stations: ['1. אפקט החממה', '2. אנרגיה נקייה', '3. נתוני אקלים', '4. טביעת פחמן', '5. מגן האקלים'],
+        hints: [
+          '💡 רמז 1: הורידו את הדלקים המאובנים לרמה הנמוכה ביותר, העלו יערות ותחבורה מקיימת למקסימום, ובחרו ב"פחמן דו-חמצני (CO₂)".',
+          '💡 רמז 2: אל תשתמשו בגנרטור דלק מאובנים! נסו 4 פאנלים סולאריים (100 kW, עלות 8) או 3 פאנלים + טורבינת רוח אחת (105 kW, עלות 9).',
+          '💡 רמז 3: 33.0 − 30.0 = 3 מעלות. הקפיצה הגדולה ביותר הייתה בעשור האחרון 2010–2020 (+1.4°C).',
+          '💡 רמז 4: הליכה, מיחזור ונטיעת עצים מקטינים את טביעת הפחמן; בזבוז חשמל, פלסטיק חד-פעמי והטסת מזון מרחוק מגדילים אותה.',
+          '💡 רמז 5: התהליך הוא "פוטוסינתזה"! לאחר מכן הזינו את 5 הספרות מפנקס מגן האקלים לפי הסדר.'
+        ],
+        s1Tag: 'תחנה 1 מתוך 5 • מדעי כדור הארץ והאקלים', s1Title: '🌡️ מעבדת אפקט החממה',
+        s1Desc: 'כוונו את גורמי האקלים להורדת ההתחממות מתחת ל-<strong>+1.5°C</strong>, וזהו את גז החממה המרכזי מדלקים מאובנים.',
+        svgGhgLayer: 'שכבת גזי החממה', svgTempSafe: (w) => `+${w}°C (בטוח ✅)`, svgTempRisk: (w) => `+${w}°C (סכנה ⚠️)`,
+        s1Ctrl1: '1. שריפת דלקים מאובנים:', s1Ctrl2: '2. שטח יערות ועצים:', s1Ctrl3: '3. תחבורה מקיימת:', s1Ctrl4: '4. גז החממה המרכזי מדלקים מאובנים:',
+        fossilLvls: { 1: 'נמוך ✅', 2: 'בינוני', 3: 'גבוה מאוד ⚠️' },
+        forestLvls: { 1: 'מעט ⚠️', 2: 'בינוני', 3: 'צפוף וירוק ✅' },
+        transitLvls: { 1: 'מעט ⚠️', 2: 'בינוני', 3: 'נרחב ומקיים ✅' },
+        gasO2: 'חמצן O₂', gasCO2: 'פחמן דו-חמצני CO₂', gasHe: 'הליום He',
+        s1CheckBtn: '✅ בדיקת יציבות האטמוספירה',
+        s1ErrTemp: (w) => `ההתחממות עדיין +${w}°C — מעל הרף הבטוח (+1.5°C)! הפחיתו דלקים מאובנים והגדילו יערות ותחבורה מקיימת.`,
+        s1ErrGas: 'כל הכבוד על איזון הטמפרטורה! כעת בחרו בגז החממה הנכון בשלב 4.',
+        s1Win: (w) => `האקלים התייצב על +${w}°C וזיהיתם נכון את גז ה-CO₂`,
+        s2Tag: 'תחנה 2 מתוך 5 • הנדסה וטכנולוגיית אנרגיה', s2Title: '⚡ תכנון רשת אנרגיה נקייה לבית ספר מושירפה',
+        s2Desc: 'ייצרו לפחות <strong>100 kW</strong> בתקציב של עד <strong>10 יחידות</strong> וב-<strong>אפס זיהום פחמני (0 CO₂)</strong>.',
+        svgSchoolName: 'בית ספר מושירפה', svgSmokeLbl: 'CO₂ מזהם!',
+        mPowerLbl: 'הספק (100+)', mBudgetLbl: 'תקציב (≤10)', mPollLbl: 'זיהום (0)',
+        uSolar: '☀️ פאנלים סולאריים', uSolarSub: '25 kW | עלות: 2 | זיהום: 0',
+        uWind: '🌬️ טורבינות רוח', uWindSub: '30 kW | עלות: 3 | זיהום: 0',
+        uCoal: '🏭 גנרטור דלק מאובנים', uCoalSub: '50 kW | עלות: 1 | זיהום: <strong style="color:var(--error);">+40 ⚠️</strong>',
+        s2CheckBtn: '⚡ הפעלת רשת החשמל הנקייה',
+        s2ErrCoal: (c) => `גנרטור הדלק המאובנים פולט ${c} יחידות זיהום CO₂! הסירו אותו והשתמשו רק באנרגיה מתחדשת.`,
+        s2ErrBudget: (b) => `חרגתם מהתקציב המותר (${b} מתוך 10)!`,
+        s2ErrPower: (p) => `ההספק הנוכחי הוא ${p} kW בלבד — דרושים לפחות 100 kW!`,
+        s2Win: (p, b) => `הצלחתם להפעיל את בית ספר מושירפה ב-${p} kW של אנרגיה נקייה 100% בתוך התקציב (${b}/10)`,
+        s3Tag: 'תחנה 3 מתוך 5 • מתמטיקה ואוריינות נתונים', s3Title: '📊 פענוח נתוני טמפרטורה לאורך 40 שנה',
+        s3Desc: 'לחצו על עמודות הגרף לבחינת ממוצע טמפרטורת הקיץ (1980–2020) וענו על שתי השאלות.',
+        chartTitle: 'ממוצע טמפרטורת הקיץ (°C):', chartPrompt: 'לחצו על כל עמודה להצגת פרטים',
+        chartBars: [
+          'שנת 1980: ממוצע 30.0°C (נקודת ההתחלה)',
+          'שנת 1990: ממוצע 30.4°C (+0.4°C מהעשור הקודם)',
+          'שנת 2000: ממוצע 30.9°C (+0.5°C מהעשור הקודם)',
+          'שנת 2010: ממוצע 31.6°C (+0.7°C מהעשור הקודם)',
+          'שנת 2020: ממוצע 33.0°C (+1.4°C — הקפיצה הגדולה ביותר!)'
+        ],
+        s3Q1: '1. בכמה מעלות צלזיוס עלתה הטמפרטורה בין 1980 (30.0°C) ל-2020 (33.0°C)?', s3Q1Ph: 'הזינו מספר',
+        s3Q2: '2. באיזה עשור נרשמה קפיצת העלייה הגדולה ביותר?',
+        decades: [
+          { val: '', label: '-- בחרו טווח שנים --' },
+          { val: '1980-1990', label: '1980 – 1990 (+0.4°C)' },
+          { val: '1990-2000', label: '1990 – 2000 (+0.5°C)' },
+          { val: '2000-2010', label: '2000 – 2010 (+0.7°C)' },
+          { val: '2010-2020', label: '2010 – 2020 (+1.4°C)' }
+        ],
+        s3CheckBtn: '🧮 בדיקת ניתוח הנתונים',
+        s3ErrRise: 'בדקו את החישוב הראשון: כמה זה 33.0 פחות 30.0?',
+        s3ErrDecade: 'החישוב הראשון נכון (+3°C)! אך בדקו באיזה עשור הייתה הקפיצה הגדולה ביותר.',
+        s3Win: 'ניתוח נתונים מצוין! הטמפרטורה עלתה ב-3 מעלות תוך 40 שנה',
+        s4Tag: 'תחנה 4 מתוך 5 • אקולוגיה ואזרחות מקיימת', s4Title: '♻️ מיון טביעת הרגל הפחמנית בחיי היומיום',
+        s4Desc: 'מיינו את 6 ההרגלים: האם הם <strong>מקטינים את טביעת הפחמן 🌱</strong> או <strong>מגדילים אותה 🏭</strong>?',
+        s4MeterLbl: '🌍 מדד בריאות הסביבה הבית-ספרית:', btnReduce: '🌱 מקטין פחמן', btnRaise: '🏭 מגדיל פחמן', s4CorrectPrefix: '✅ כל הכבוד!',
+        footprint: [
+          { id: 'bike', icon: '🚲', text: 'הליכה ברגל או רכיבה על אופניים לבית הספר במקום נסיעה ברכב', answer: 'reduce', note: 'תחבורה ללא דלק מפחיתה פליטות CO₂ באופן מיידי!' },
+          { id: 'ac', icon: '❄️', text: 'השארת המזגן והאורות דולקים בכיתה ריקה במהלך ההפסקה', answer: 'raise', note: 'בזבוז חשמל מגביר את צריכת תחנות הכוח.' },
+          { id: 'recycle', icon: '♻️', text: 'מיחזור נייר ופלסטיק והפיכת שאריות מזון לקומפוסט', answer: 'reduce', note: 'מיחזור וקומפוסט מפחיתים פסולת במטמנות וגז מתאן.' },
+          { id: 'plastic', icon: '🧴', text: 'קניית בקבוק פלסטיק חד-פעמי חדש בכל יום', answer: 'raise', note: 'ייצור פלסטיק חד-פעמי צורך נפט ואנרגיה רבה.' },
+          { id: 'trees', icon: '🌳', text: 'נטיעת עצים מקומיים סביב חצר בית הספר ליצירת צל', answer: 'reduce', note: 'עצים קולטים CO₂ ומצננים את החצר באופן טבעי!' },
+          { id: 'flight', icon: '✈️', text: 'הטסת פירות במטוס מיבשת רחוקה במקום תוצרת מקומית ועונתית', answer: 'raise', note: 'הובלה אווירית למרחקים מגדילה את טביעת הפחמן של המזון.' }
+        ],
+        s4Err: (txt) => `חִשבו שוב על "${txt}" — האם הרגל זה חוסך אנרגיה ושומר על הסביבה או מגדיל פליטות?`,
+        s4Win: 'מדהים! בריאות הסביבה הבית-ספרית הגיעה ל-100% בזכות הבחירות המקיימות שלכם',
+        s5Tag: 'תחנה 5 מתוך 5 • האתגר הסופי והפעלת מגן האקלים', s5Title: '🛡️ חידת הטבע המציל ולוח הבקרה הסופי',
+        s5Desc: 'ענו על השאלה האחרונה לחשיפת הספרה החמישית, ואז הזינו את הקוד המלא להפעלת מגן האקלים.',
+        s5RiddleTitle: '🌱 גשר בין שינויי אקלים לטבע:',
+        s5RiddleDesc: 'יערות ואצות ים קולטים גז <strong>פחמן דו-חמצני (CO₂)</strong> ומייצרים חמצן בעזרת אור השמש בתהליך הנקרא...',
+        optEvap: '💧 אידוי והתעבות', optPhoto: '☀️ פוטוסינתזה', optMelt: '🧊 המסת קרחונים',
+        procOk: (d) => `✅ תשובה נכונה! פוטוסינתזה היא המערכת הטבעית החזקה ביותר לקליטת פחמן! הספרה #5 היא: <strong class="font-mono" style="padding:2px 8px;border-radius:6px;background:#fff;border:1px solid var(--success);">${d}</strong>`,
+        procErr: '❌ לא זה התהליך — חִשבו על התהליך שבו צמחים ירוקים משתמשים באור השמש!',
+        keypadTitle: 'לוח הפעלת מגן האקלים העולמי', keypadSub: 'הזינו את 5 הספרות לפי הסדר (משמאל לימין)',
+        keyClear: 'נקה', keyUnlock: 'הפעל 🌍',
+        errIncomplete: 'השלימו קודם את כל התחנות הקודמות כדי לשחרר את כל מנעולי מגן האקלים!',
+        errCode: 'הקוד שגוי! בדקו את 5 הספרות בפנקס קוד מגן האקלים למעלה.',
+        digitUnlocked: (msg, n, d) => `🎉 ${msg} — הספרה הסודית #${n} היא: <strong class="font-mono" style="padding:2px 8px;border-radius:6px;background:#fff;border:1px solid var(--success);">${d}</strong>`,
+        goNextStation: (n) => `מעבר לתחנה ${n} ←`,
+        certOrg: 'בית הספר היסודי מושירפה • תוכנית "ישראל ראלית"', certTitle: 'תעודת הצטיינות — שומרי האקלים וכדור הארץ!',
+        certSub: 'הפעלתם את מגן האקלים והשבתם את האיזון התרמי לכדור הארץ בהצלחה', certAwarded: 'תעודה זו מוענקת בגאווה ל:',
+        certTimeLbl: 'זמן', certHintsLbl: 'רמזים', certRatingLbl: 'דירוג',
+        certSummary: 'למדתם היום כיצד מתמודדים עם שינויי אקלים בעזרת מדע ועשייה: הפחתת CO₂, ייצור אנרגיה נקייה משמש ורוח, קריאת גרפים אקלימיים, הקטנת טביעת הרגל הפחמנית והגנה על יערות המטהרים את האוויר בפוטוסינתזה!',
+        printBtn: '🖨️ הדפסת תעודה', otherRoomBtn: '🌿 מעבר לחדר הביומימיקרי ←', replayBtn: '🔄 שחקו שוב'
+      }
+    };
+
+    const initialLang = new URLSearchParams(window.location.search).get('lang') === 'he' ? 'he' : 'ar';
+    const state = {
+      lang: initialLang, playerName: '', gradeIdx: 2, currentStation: 0,
+      solved: [false, false, false, false, false], hintsUsed: new Set(),
+      seconds: 0, timerId: null, soundOn: true,
+      selectedGas: null, units: { solar: 0, wind: 0, coal: 0 },
+      selectedBarIdx: null, sortedActions: {}, keypadInput: ''
+    };
+
+    let audioCtx = null;
+    function playTone(type) {
+      if (!state.soundOn) return;
+      try {
+        if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+        const now = audioCtx.currentTime;
+        const osc = audioCtx.createOscillator(), gain = audioCtx.createGain();
+        osc.connect(gain); gain.connect(audioCtx.destination);
+        if (type === 'ok') {
+          osc.frequency.setValueAtTime(523.25, now);
+          osc.frequency.exponentialRampToValueAtTime(783.99, now + 0.16);
+          gain.gain.setValueAtTime(0.11, now); gain.gain.exponentialRampToValueAtTime(0.001, now + 0.25);
+          osc.start(now); osc.stop(now + 0.25);
+        } else if (type === 'err') {
+          osc.type = 'triangle'; osc.frequency.setValueAtTime(220, now);
+          osc.frequency.exponentialRampToValueAtTime(150, now + 0.18);
+          gain.gain.setValueAtTime(0.11, now); gain.gain.exponentialRampToValueAtTime(0.001, now + 0.22);
+          osc.start(now); osc.stop(now + 0.22);
+        } else if (type === 'win') {
+          [523.25, 659.25, 783.99, 1046.5].forEach((f, i) => {
+            const o = audioCtx.createOscillator(), g = audioCtx.createGain();
+            o.connect(g); g.connect(audioCtx.destination);
+            o.frequency.setValueAtTime(f, now + i * 0.11);
+            g.gain.setValueAtTime(0.11, now + i * 0.11);
+            g.gain.exponentialRampToValueAtTime(0.001, now + i * 0.11 + 0.28);
+            o.start(now + i * 0.11); o.stop(now + i * 0.11 + 0.28);
+          });
+        } else {
+          osc.frequency.setValueAtTime(440, now);
+          gain.gain.setValueAtTime(0.05, now); gain.gain.exponentialRampToValueAtTime(0.001, now + 0.06);
+          osc.start(now); osc.stop(now + 0.06);
+        }
+      } catch (_) {}
+    }
+
+    function t() { return I18N[state.lang]; }
+
+    function setLang(lang) {
+      state.lang = lang;
+      document.documentElement.lang = lang;
+      document.title = t().pageTitle;
+      document.getElementById('langBtnAr').classList.toggle('active', lang === 'ar');
+      document.getElementById('langBtnHe').classList.toggle('active', lang === 'he');
+      const suffix = lang === 'he' ? '?lang=he' : '';
+      document.getElementById('hubBackLink').href = `index.html${suffix}`;
+      document.getElementById('otherRoomLink').href = `biomimicry.html${suffix}`;
+
+      document.querySelectorAll('[data-i18n]').forEach((el) => {
+        const key = el.getAttribute('data-i18n');
+        if (typeof t()[key] === 'string') el.textContent = t()[key];
+      });
+      document.querySelectorAll('[data-i18n-html]').forEach((el) => {
+        const key = el.getAttribute('data-i18n-html');
+        if (typeof t()[key] === 'string') el.innerHTML = t()[key];
+      });
+
+      document.getElementById('playerName').placeholder = t().namePlaceholder;
+      document.getElementById('mathTotalRise').placeholder = t().s3Q1Ph;
+      document.getElementById('soundToggle').textContent = state.soundOn ? t().soundOn : t().soundOff;
+      document.getElementById('svgIntroAlert').textContent = t().svgIntroAlert;
+      document.getElementById('svgGhgLayer').textContent = t().svgGhgLayer;
+      document.getElementById('svgSchoolName').textContent = t().svgSchoolName;
+      document.getElementById('svgSmokeLbl').textContent = t().svgSmokeLbl;
+
+      const gradeSel = document.getElementById('playerGrade');
+      const prevGrade = gradeSel.selectedIndex >= 0 ? gradeSel.selectedIndex : state.gradeIdx;
+      gradeSel.innerHTML = '';
+      t().grades.forEach((g, idx) => {
+        const opt = document.createElement('option');
+        opt.value = String(idx); opt.textContent = g;
+        if (idx === prevGrade) opt.selected = true;
+        gradeSel.appendChild(opt);
+      });
+
+      const decSel = document.getElementById('mathSteepDecade');
+      const prevDec = decSel.value;
+      decSel.innerHTML = '';
+      t().decades.forEach((d) => {
+        const opt = document.createElement('option');
+        opt.value = d.val; opt.textContent = d.label;
+        if (d.val === prevDec) opt.selected = true;
+        decSel.appendChild(opt);
+      });
+
+      const gradeLabel = t().grades[state.gradeIdx] || t().grades[2];
+      if (state.playerName) {
+        document.getElementById('playerBadge').textContent = `(${state.playerName} — ${gradeLabel})`;
+        document.getElementById('certGrade').textContent = gradeLabel;
+      }
+
+      state.hintsUsed.forEach((idx) => {
+        const box = document.getElementById(`hint-${idx}`);
+        if (!box.classList.contains('hidden')) box.textContent = t().hints[idx];
+      });
+
+      document.getElementById('chartInspector').textContent =
+        state.selectedBarIdx !== null ? t().chartBars[state.selectedBarIdx] : t().chartPrompt;
+
+      renderStepper();
+      updateGreenhouseSim();
+      updateGridSim();
+      renderStation4();
+      if (state.solved[4]) document.getElementById('procFeedback').innerHTML = t().procOk(MASTER_CODE[4]);
+    }
+
+    document.getElementById('soundToggle').addEventListener('click', () => {
+      state.soundOn = !state.soundOn;
+      document.getElementById('soundToggle').textContent = state.soundOn ? t().soundOn : t().soundOff;
+    });
+
+    function formatTime(sec) { return `${String(Math.floor(sec / 60)).padStart(2, '0')}:${String(sec % 60).padStart(2, '0')}`; }
+
+    document.getElementById('startForm').addEventListener('submit', (e) => {
+      e.preventDefault();
+      state.playerName = document.getElementById('playerName').value.trim() || t().defaultTeam;
+      state.gradeIdx = Number(document.getElementById('playerGrade').value) || 2;
+      document.getElementById('playerBadge').textContent = `(${state.playerName} — ${t().grades[state.gradeIdx]})`;
+      document.getElementById('introScreen').classList.add('hidden');
+      document.getElementById('gameScreen').classList.remove('hidden');
+      document.getElementById('stepperBar').classList.remove('hidden');
+      document.getElementById('hudTimer').classList.remove('hidden');
+      document.getElementById('hudProgress').classList.remove('hidden');
+      playTone('ok');
+      state.timerId = setInterval(() => {
+        state.seconds++;
+        document.getElementById('timerDisplay').textContent = formatTime(state.seconds);
+      }, 1000);
+      goToStation(0);
+    });
+
+    function renderStepper() {
+      let solvedCount = 0;
+      document.querySelectorAll('.step-pill').forEach((pill, idx) => {
+        const isCurrent = idx === state.currentStation, isSolved = state.solved[idx];
+        if (isSolved) solvedCount++;
+        pill.innerHTML = `${isSolved ? '✅' : isCurrent ? '🔓' : '🔒'} <span>${t().stations[idx]}</span>`;
+        pill.className = 'step-pill' + (isCurrent ? ' active' : isSolved ? ' solved' : '');
+        pill.onclick = () => goToStation(idx);
+      });
+      document.getElementById('locksCount').textContent = `${solvedCount} / 5`;
+      for (let i = 0; i < 5; i++) {
+        const slot = document.getElementById(`codeSlot-${i}`);
+        if (state.solved[i]) { slot.textContent = MASTER_CODE[i]; slot.classList.add('unlocked'); }
+      }
+    }
+
+    function goToStation(idx) {
+      state.currentStation = idx;
+      document.querySelectorAll('.station-panel').forEach((el, i) => el.classList.toggle('hidden', i !== idx));
+      document.getElementById('prevStationBtn').disabled = idx === 0;
+      document.getElementById('prevStationBtn').style.opacity = idx === 0 ? '0.45' : '1';
+      document.getElementById('nextStationBtn').classList.toggle('hidden', idx === 4);
+      renderStepper();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    document.getElementById('prevStationBtn').addEventListener('click', () => { if (state.currentStation > 0) goToStation(state.currentStation - 1); });
+    document.getElementById('nextStationBtn').addEventListener('click', () => { if (state.currentStation < 4) goToStation(state.currentStation + 1); });
+
+    function showHint(idx) {
+      state.hintsUsed.add(idx);
+      const box = document.getElementById(`hint-${idx}`);
+      box.textContent = t().hints[idx];
+      box.classList.remove('hidden');
+      playTone('click');
+    }
+
+    function unlockDigit(idx, message) {
+      const firstTime = !state.solved[idx];
+      state.solved[idx] = true;
+      const fb = document.getElementById(`feedback-${idx}`);
+      fb.className = 'er-feedback-ok';
+      fb.innerHTML = `
+        <span>${t().digitUnlocked(message, idx + 1, MASTER_CODE[idx])}</span>
+        ${idx < 4 ? `<button type="button" onclick="goToStation(${idx + 1})" class="er-btn-primary er-btn-success" style="padding:7px 14px;font-size:0.82rem;">${t().goNextStation(idx + 2)}</button>` : ''}
+      `;
+      if (firstTime) playTone('ok');
+      renderStepper();
+    }
+
+    function showError(idx, msg) {
+      const fb = document.getElementById(`feedback-${idx}`);
+      fb.className = 'er-feedback-err';
+      fb.textContent = `⚠️ ${msg}`;
+      playTone('err');
+    }
+
+    function updateGreenhouseSim() {
+      const fossil = Number(document.getElementById('slFossil').value);
+      const forest = Number(document.getElementById('slForest').value);
+      const transit = Number(document.getElementById('slTransit').value);
+      document.getElementById('valFossil').textContent = t().fossilLvls[fossil];
+      document.getElementById('valFossil').style.color = fossil === 1 ? 'var(--success)' : fossil === 2 ? 'var(--warning)' : 'var(--error)';
+      document.getElementById('valForest').textContent = t().forestLvls[forest];
+      document.getElementById('valForest').style.color = forest === 3 ? 'var(--success)' : 'var(--warning)';
+      document.getElementById('valTransit').textContent = t().transitLvls[transit];
+      document.getElementById('valTransit').style.color = transit === 3 ? 'var(--success)' : 'var(--warning)';
+      const warming = +(1.1 + (fossil - 1) * 0.45 + (3 - forest) * 0.25 + (3 - transit) * 0.15).toFixed(1);
+      const safe = warming < 1.5;
+      const ghgBand = document.getElementById('ghgBand');
+      ghgBand.setAttribute('stroke-width', String(6 + (warming - 1.1) * 7));
+      ghgBand.setAttribute('stroke', safe ? 'var(--success)' : warming < 2.0 ? 'var(--warning)' : 'var(--error)');
+      document.getElementById('trappedHeat').setAttribute('opacity', safe ? '0.2' : '0.95');
+      document.getElementById('escapedHeat').setAttribute('opacity', safe ? '0.95' : '0.25');
+      const tempLabel = document.getElementById('ghTempSvg');
+      tempLabel.textContent = safe ? t().svgTempSafe(warming) : t().svgTempRisk(warming);
+      tempLabel.setAttribute('fill', safe ? 'var(--success)' : warming < 2.0 ? 'var(--warning)' : 'var(--error)');
+      return warming;
+    }
+
+    ['slFossil', 'slForest', 'slTransit'].forEach((id) => document.getElementById(id).addEventListener('input', updateGreenhouseSim));
+    document.querySelectorAll('.gas-btn').forEach((btn) => btn.addEventListener('click', () => {
+      state.selectedGas = btn.dataset.gas; playTone('click');
+      document.querySelectorAll('.gas-btn').forEach((b) => b.classList.toggle('selected', b.dataset.gas === state.selectedGas));
+    }));
+    document.getElementById('checkStation1Btn').addEventListener('click', () => {
+      const w = updateGreenhouseSim();
+      if (w >= 1.5) { showError(0, t().s1ErrTemp(w)); return; }
+      if (state.selectedGas !== 'co2') { showError(0, t().s1ErrGas); return; }
+      unlockDigit(0, t().s1Win(w));
+    });
+
+    function adjustUnit(type, delta) { state.units[type] = Math.max(0, Math.min(8, state.units[type] + delta)); playTone('click'); updateGridSim(); }
+    function updateGridSim() {
+      const { solar, wind, coal } = state.units;
+      document.getElementById('cntSolar').textContent = solar;
+      document.getElementById('cntWind').textContent = wind;
+      document.getElementById('cntCoal').textContent = coal;
+      const power = solar * 25 + wind * 30 + coal * 50;
+      const budget = solar * 2 + wind * 3 + coal * 1;
+      const pollution = coal * 40;
+      const pEl = document.getElementById('gridPower'), bEl = document.getElementById('gridBudget'), cEl = document.getElementById('gridPollution');
+      pEl.textContent = `${power} kW`; pEl.style.color = power >= 100 ? 'var(--success)' : 'var(--foreground)';
+      bEl.textContent = `${budget} / 10`; bEl.style.color = budget <= 10 ? 'var(--foreground)' : 'var(--error)';
+      cEl.textContent = `${pollution} CO₂`; cEl.style.color = pollution === 0 ? 'var(--success)' : 'var(--error)';
+      document.getElementById('svgSolarGroup').setAttribute('opacity', solar > 0 ? '1' : '0.18');
+      const blades = document.getElementById('svgTurbineBlades');
+      blades.setAttribute('opacity', wind > 0 ? '1' : '0.22');
+      blades.classList.toggle('turbine-spin', wind > 0);
+      document.getElementById('svgSmoke').setAttribute('opacity', coal > 0 ? '1' : '0');
+      return { power, budget, pollution };
+    }
+    document.getElementById('checkGridBtn').addEventListener('click', () => {
+      const { power, budget, pollution } = updateGridSim();
+      if (pollution > 0) { showError(1, t().s2ErrCoal(pollution)); return; }
+      if (budget > 10) { showError(1, t().s2ErrBudget(budget)); return; }
+      if (power < 100) { showError(1, t().s2ErrPower(power)); return; }
+      unlockDigit(1, t().s2Win(power, budget));
+    });
+
+    document.querySelectorAll('.chart-bar').forEach((bar) => bar.addEventListener('click', () => {
+      state.selectedBarIdx = Number(bar.dataset.idx);
+      document.getElementById('chartInspector').textContent = t().chartBars[state.selectedBarIdx];
+      playTone('click');
+    }));
+    document.getElementById('checkChartBtn').addEventListener('click', () => {
+      const rise = Number(document.getElementById('mathTotalRise').value);
+      const decade = document.getElementById('mathSteepDecade').value;
+      if (rise !== 3) { showError(2, t().s3ErrRise); return; }
+      if (decade !== '2010-2020') { showError(2, t().s3ErrDecade); return; }
+      unlockDigit(2, t().s3Win);
+    });
+
+    function renderStation4() {
+      const wrap = document.getElementById('footprintCards');
+      wrap.innerHTML = '';
+      let correctCount = 0;
+      t().footprint.forEach((item) => {
+        const solved = state.sortedActions[item.id] === true;
+        if (solved) correctCount++;
+        const card = document.createElement('div');
+        card.className = 'er-subcard stack-sm';
+        if (solved) { card.style.borderColor = 'var(--success)'; card.style.background = 'var(--success-bg)'; }
+        card.innerHTML = `
+          <div style="display:flex;gap:10px;align-items:start;"><span style="font-size:1.3rem;">${item.icon}</span><div style="font-weight:800;font-size:0.88rem;">${item.text}</div></div>
+          ${solved
+            ? `<div class="text-xs" style="color:var(--success);font-weight:700;">${t().s4CorrectPrefix} ${item.note}</div>`
+            : `<div class="er-grid-2" style="gap:8px;">
+                <button type="button" onclick="sortAction('${item.id}','reduce')" class="er-option-btn text-xs" style="text-align:center;padding:8px;">${t().btnReduce}</button>
+                <button type="button" onclick="sortAction('${item.id}','raise')" class="er-option-btn text-xs" style="text-align:center;padding:8px;">${t().btnRaise}</button>
+              </div>`
+          }
+        `;
+        wrap.appendChild(card);
+      });
+      const pct = Math.round((correctCount / t().footprint.length) * 100);
+      document.getElementById('earthHealthPct').textContent = `${pct}% (${correctCount} / ${t().footprint.length})`;
+      document.getElementById('earthHealthBar').style.width = `${pct}%`;
+      if (correctCount === t().footprint.length && !state.solved[3]) unlockDigit(3, t().s4Win);
+    }
+
+    function sortAction(id, choice) {
+      const item = t().footprint.find((x) => x.id === id);
+      if (!item) return;
+      if (item.answer === choice) {
+        state.sortedActions[id] = true; playTone('ok');
+        document.getElementById('feedback-3').className = 'hidden';
+        renderStation4();
+      } else { showError(3, t().s4Err(item.text)); }
+    }
+
+    document.querySelectorAll('.proc-btn').forEach((btn) => btn.addEventListener('click', () => {
+      const fb = document.getElementById('procFeedback');
+      if (btn.dataset.proc === 'photo') {
+        state.solved[4] = true;
+        fb.className = 'er-feedback-ok';
+        fb.innerHTML = t().procOk(MASTER_CODE[4]);
+        playTone('ok'); renderStepper();
+      } else {
+        fb.className = 'er-feedback-err';
+        fb.textContent = t().procErr;
+        playTone('err');
+      }
+    }));
+
+    function updateKeypadView() { document.getElementById('keypadDisplay').textContent = state.keypadInput.padEnd(5, '_'); }
+    function pressKey(d) { if (state.keypadInput.length >= 5) return; state.keypadInput += d; playTone('click'); updateKeypadView(); }
+    function clearKeypad() { state.keypadInput = ''; playTone('click'); updateKeypadView(); document.getElementById('feedback-4').className = 'hidden'; }
+    function submitVaultCode() {
+      const display = document.getElementById('keypadDisplay');
+      if (state.keypadInput === MASTER_CODE.join('')) {
+        if (!state.solved.every(Boolean)) { showError(4, t().errIncomplete); return; }
+        clearInterval(state.timerId); playTone('win');
+        document.getElementById('gameScreen').classList.add('hidden');
+        document.getElementById('stepperBar').classList.add('hidden');
+        document.getElementById('victoryScreen').classList.remove('hidden');
+        document.getElementById('certName').textContent = state.playerName;
+        document.getElementById('certGrade').textContent = t().grades[state.gradeIdx];
+        document.getElementById('certTime').textContent = formatTime(state.seconds);
+        document.getElementById('certHints').textContent = String(state.hintsUsed.size);
+        document.getElementById('certStars').textContent = state.hintsUsed.size === 0 ? '⭐⭐⭐' : state.hintsUsed.size <= 2 ? '⭐⭐' : '⭐';
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      } else {
+        display.classList.add('lock-shake'); setTimeout(() => display.classList.remove('lock-shake'), 360);
+        showError(4, t().errCode);
+      }
+    }
+
+    setLang(state.lang);
+  </script>
+</body>
+</html>
